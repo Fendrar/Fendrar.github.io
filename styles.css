@@ -364,12 +364,8 @@ abbr { text-decoration: none; }
 .planet .moon { position: absolute; inset: 0; }
 .planet .moon::before { content: ""; position: absolute; top: 50%; left: 0; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--star); }
 .motion .planet .moon { animation: orbit 7s linear infinite; }
-.motion .planet .moon.m2 { animation-duration: 11s; animation-direction: reverse; inset: -10px; }
-.planet .moon.m2::before { width: 4px; height: 4px; margin-top: -2px; opacity: .7; }
 @keyframes orbit { to { transform: rotate(360deg); } }
-.planet--hero { top: 4px; right: 0; }
 .planet--small { transform: scale(.6); }
-@media (max-width: 640px) { .planet--hero { top: 0; right: 6px; transform: scale(.7); } }
 
 /* ---------- Cohete (easter egg) ---------- */
 .rocket { position: fixed; left: 0; top: 0; width: 26px; height: 44px; z-index: 60; pointer-events: none; opacity: 0; }

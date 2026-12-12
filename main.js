@@ -92,8 +92,8 @@ function starField(svg, W, H, n) {
   starField(svg, W, H, narrow ? 40 : 60);
   // Etapas: año, lugar (traducible) y posición
   const stops = [
-    { x: 70,  y: 150, year: "2020", key: "traj.1", es: "Riobamba · ESPOCH" },
-    { x: 300, y: 122, year: "2024", key: "traj.2", es: "Prácticas de datos" },
+    { x: 70,  y: 150, year: "2020", key: "traj.1", es: "Inicio de Ingeniería de Software · ESPOCH" },
+    { x: 300, y: 122, year: "2024", key: "traj.2", es: "Prácticas de datos · UPROCACH" },
     { x: 530, y: 96,  year: "2025", key: "traj.3", es: "Aliware · Quito" },
     { x: 760, y: 70,  year: "2026", key: "traj.4", es: "Madrid · UCM" },
     { x: 930, y: 40,  year: "",     key: "traj.5", es: "hoy", now: true },
@@ -111,7 +111,7 @@ function starField(svg, W, H, n) {
     }
     svgAdd(svg, "circle", { class: s.now ? "stop now" : "stop", cx: s.x, cy: s.y, r: s.now ? 5 : 4 });
     if (s.year) svgAdd(svg, "text", { class: "yr", x: s.x, y: s.y + 26, "text-anchor": "middle" }, s.year);
-    const t = svgAdd(svg, "text", { class: s.now ? "pl nowlbl" : "pl", x: s.now ? s.x + (narrow ? -26 : 26) : s.x, y: s.now ? s.y + 5 : s.y + 42, "text-anchor": s.now ? (narrow ? "end" : "start") : "middle" }, s.es);
+    const t = svgAdd(svg, "text", { class: s.now ? "pl nowlbl" : "pl", x: s.now ? s.x + (narrow ? -26 : 26) : (s === stops[0] ? s.x - 12 : s.x), y: s.now ? s.y + 5 : s.y + 42, "text-anchor": s.now ? (narrow ? "end" : "start") : (s === stops[0] ? "start" : "middle") }, s.es);
     t.setAttribute("data-i18n", s.key);
     nodes.push(t);
     ES[s.key] = s.es;

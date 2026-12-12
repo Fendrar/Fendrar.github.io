@@ -11,8 +11,8 @@ window.I18N_EN = {
 
   "coords": "40.42° N · 3.70° W",
   "traj.title": "Trajectory",
-  "traj.1": "Riobamba · ESPOCH",
-  "traj.2": "Data internship",
+  "traj.1": "Started Software Engineering · ESPOCH",
+  "traj.2": "Data internship · UPROCACH",
   "traj.3": "Aliware · Quito",
   "traj.4": "Madrid · UCM",
   "traj.5": "today",

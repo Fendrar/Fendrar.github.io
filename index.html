@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fernando Novillo — Ingeniero de Datos</title>
+  <meta name="description" content="Fernando Novillo Aguirre, ingeniero de datos en Madrid. Pipelines ETL/ELT, Data Warehouses, PySpark, AWS y Azure." />
+  <meta property="og:title" content="Fernando Novillo — Ingeniero de Datos" />
+  <meta property="og:description" content="Pipelines, Data Warehouses y, ahora, modelos que predicen cosas." />
+  <meta property="og:url" content="https://comtex.dev" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://comtex.dev" />
+  <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Tema e idioma antes de pintar, para evitar parpadeos -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      var q = new URLSearchParams(location.search).get("lang");
+      var l = q || localStorage.getItem("lang") || ((navigator.language || "es").slice(0, 2) === "es" ? "es" : "en");
+      d.lang = l === "en" ? "en" : "es";
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#" class="logo mono" aria-label="comtex — inicio">comtex</a>
+
+      <nav id="menu" class="nav__menu" aria-label="Principal">
+        <a href="#trabajo" data-i18n="nav.work">Trabajo</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#herramientas" data-i18n="nav.tools">Herramientas</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="nav__tools">
+        <button class="tool mono" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="tool" id="theme-toggle" type="button" aria-label="Cambiar tema">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="tool nav__burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INTRO -->
+    <section class="intro wrap">
+      <p class="kicker mono"><span data-i18n="intro.kicker">Ingeniero de datos</span> · Madrid · <time id="clock">--:--</time></p>
+      <h1 class="display"><span class="w">Fernando</span> <span class="w">Novillo</span> <em class="w">Aguirre</em></h1>
+
+      <div class="intro__grid">
+        <div class="intro__text">
+          <p class="lede" data-i18n="intro.lede">Hola, soy Fernando. Soy ingeniero de datos y casi todo mi trabajo ha sido construir pipelines, Data Warehouses y migraciones a la nube. Ahora estoy metiéndome más en machine learning y modelos de predicción.</p>
+          <div class="actions">
+            <a href="#proyectos" class="link-arrow" data-i18n="intro.cta1">Ver proyectos</a>
+            <a href="mailto:fernando@comtex.dev" class="link-plain">fernando@comtex.dev</a>
+          </div>
+        </div>
+
+        <aside class="now" aria-labelledby="now-title">
+          <h2 id="now-title" class="label mono" data-i18n="now.title">Ahora mismo</h2>
+          <ul>
+            <li data-i18n="now.1">Cursando el máster en Ciencia de Datos, Big Data e IA en la <abbr title="Universidad Complutense de Madrid">UCM</abbr>.</li>
+            <li data-i18n="now.2">Trabajando en un proyecto con los juegos diarios de LinkedIn.</li>
+            <li data-i18n="now.3">Buscando trabajo en Data Engineering o Data Science, hasta 30&nbsp;h a la semana.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="query">
+        <p class="query__sql mono"><span>SELECT</span> <span data-i18n="fig.cols">métrica, dónde, resultado</span> <span>FROM</span> <span data-i18n="fig.from">mi_trabajo</span>;</p>
+        <table class="figures mono">
+          <thead><tr><th data-i18n="fig.h1">métrica</th><th data-i18n="fig.h2">dónde</th><th data-i18n="fig.h3">resultado</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="fig.1">tiempo de procesamiento</td><td>Alteryx → Azure / Talend</td><td><b data-count="50" data-prefix="−" data-suffix="%">−50%</b></td></tr>
+            <tr><td data-i18n="fig.2">tiempo de ejecución</td><td>SQL → AWS Glue</td><td><b data-count="40" data-prefix="−" data-suffix="%">−40%</b></td></tr>
+            <tr><td data-i18n="fig.3">reportes automatizados</td><td>Airflow · Node-RED</td><td><b data-count="45">45</b><b data-i18n="fig.perday">/día</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TRABAJO -->
+    <section id="trabajo" class="block">
+      <div class="wrap">
+        <h2 class="block__title" data-i18n="work.title">Dónde he trabajado</h2>
+
+        <article class="role">
+          <p class="role__when mono">2025 — 2026</p>
+          <div class="role__main">
+            <h3>Aliware <span class="role__where" data-i18n="work.1.where">Ingeniero de Datos · Quito, Ecuador</span></h3>
+            <p class="role__ctx" data-i18n="work.1.ctx">Consultora de datos. Trabajé con clientes de retail, finanzas y automoción.</p>
+            <ul>
+              <li data-i18n="work.1.a">Migré a <b>AWS Glue con PySpark</b> los procesos SQL de una cementera, usando Step Functions, S3 y Redshift. Eran millones de filas de ventas y conseguimos que corrieran un 40&nbsp;% más rápido.</li>
+              <li data-i18n="work.1.b">Diseñé y construí el <b>Data Warehouse en SingleStore</b> para una bolsa de valores. Me encargué del modelo dimensional, las cargas ELT con Pentaho, la ingesta en tiempo real y los reportes en Power BI.</li>
+              <li data-i18n="work.1.c">Lideré la migración de flujos de Alteryx a <b>Azure Data Factory, Microsoft Fabric</b> y Talend Cloud. Los tiempos de procesamiento bajaron más de un 50&nbsp;%.</li>
+            </ul>
+            <p class="role__stack mono">PySpark · AWS Glue · Redshift · SingleStore · Data Factory · Fabric · Talend · Power BI</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role__when mono">2024 — 2025</p>
+          <div class="role__main">
+            <h3>ESPOCH <span class="role__where" data-i18n="work.2.where">Prácticas en Ingeniería de Datos · Riobamba, Ecuador</span></h3>
+            <p class="role__ctx" data-i18n="work.2.ctx">Datos financieros para una asociación de cooperativas de ahorro y crédito.</p>
+            <ul>
+              <li data-i18n="work.2.a">Automaticé con <b>Node-RED y Apache Airflow</b> la carga de unos 45 reportes diarios que se hacían a mano. Eso ahorró el equivalente a un mes de trabajo.</li>
+              <li data-i18n="work.2.b">Centralicé los datos en un <b>Data Warehouse multi-tenant en PostgreSQL</b>, usando también NocoDB, Docker y Looker Studio.</li>
+            </ul>
+            <p class="role__stack mono">Airflow · Node-RED · PostgreSQL · Docker · Looker Studio</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="block">
+      <div class="wrap">
+        <h2 class="block__title" data-i18n="proj.title">Proyectos</h2>
+
+        <article class="feature">
+          <header class="feature__head">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.wip">en construcción</span></p>
+            <h3 class="feature__title">LinkedIn Games Analytics</h3>
+            <p class="feature__lede" data-i18n="proj.main.lede">Juego casi todos los días a Queens, Tango, Zip y los demás juegos de LinkedIn. La idea es guardar mis resultados, publicar mis estadísticas aquí y entrenar un modelo que prediga qué tan difícil va a ser el juego del día siguiente.</p>
+          </header>
+
+          <ol class="steps">
+            <li><span class="mono">01</span><b data-i18n="proj.s1">Recolectar</b><span data-i18n="proj.s1d">los resultados de cada día</span></li>
+            <li><span class="mono">02</span><b data-i18n="proj.s2">Guardar</b><span data-i18n="proj.s2d">en una base de datos ordenada</span></li>
+            <li><span class="mono">03</span><b data-i18n="proj.s3">Analizar</b><span data-i18n="proj.s3d">tiempos, rachas y dificultad</span></li>
+            <li><span class="mono">04</span><b data-i18n="proj.s4">Predecir</b><span data-i18n="proj.s4d">la dificultad del día siguiente</span></li>
+          </ol>
+
+          <figure class="calendar">
+            <div class="calendar__grid" id="calendar" aria-hidden="true"></div>
+            <figcaption class="mono" data-i18n="proj.cal">Cada cuadro será un día de partidas. Todavía no hay datos.</figcaption>
+          </figure>
+
+          <p class="role__stack mono">Python · Airflow · PostgreSQL · pandas · scikit-learn</p>
+        </article>
+
+        <div class="others">
+          <article class="other">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.wip">en construcción</span></p>
+            <h3 data-i18n="proj.music.t">Grafo de conocimiento musical</h3>
+            <p data-i18n="proj.music.d">Un pipeline que guarda artistas, géneros y colaboraciones en un grafo para ver cómo se relacionan.</p>
+            <p class="role__stack mono">Airflow · PostgreSQL · Neo4j · Docker Compose</p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.done">terminado · tesis</span></p>
+            <h3 data-i18n="proj.gym.t">Recomendador de ejercicios</h3>
+            <p data-i18n="proj.gym.d">Mi proyecto de titulación. Un modelo Random Forest que recomienda ejercicios de gimnasio.</p>
+            <p class="role__stack mono">Python · scikit-learn · Random Forest</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTAS -->
+    <section id="herramientas" class="block">
+      <div class="wrap">
+        <h2 class="block__title" data-i18n="tools.title">Con qué trabajo</h2>
+
+        <dl class="tools">
+          <div><dt data-i18n="tools.proc">Procesamiento</dt><dd>PySpark, Spark, Python (pandas, NumPy, scikit-learn), SQL</dd></div>
+          <div><dt>Cloud</dt><dd>AWS (Glue, S3, Redshift, Step Functions), Azure (Data Factory, Fabric), GCP (BigQuery)</dd></div>
+          <div><dt data-i18n="tools.orch">ETL y orquestación</dt><dd>Apache Airflow, Talend Cloud, Pentaho, Node-RED</dd></div>
+          <div><dt data-i18n="tools.data">Datos y BI</dt><dd data-i18n="tools.data.d">SingleStore, PostgreSQL, Neo4j, Power BI, Looker Studio, modelado dimensional, arquitectura Medallion, Lakehouse</dd></div>
+          <div><dt data-i18n="tools.other">Lo demás</dt><dd data-i18n="tools.other.d">Docker, Git. Español nativo, inglés B1.</dd></div>
+        </dl>
+
+        <h3 class="sub" data-i18n="edu.title">Formación</h3>
+        <ul class="edu">
+          <li><span class="mono">2026 —</span><b data-i18n="edu.1">Máster en Ciencia de Datos, Big Data e IA</b><span>Universidad Complutense de Madrid</span></li>
+          <li><span class="mono">2020 — 2025</span><b data-i18n="edu.2">Ingeniería de Software</b><span>Escuela Superior Politécnica de Chimborazo</span></li>
+          <li><span class="mono" data-i18n="edu.cert">Certificación</span><b>Talend Core Certified Data Integration Developer</b><span>Qlik</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FUERA DEL TRABAJO -->
+    <section id="personal" class="block">
+      <div class="wrap offline">
+        <h2 class="block__title" data-i18n="off.title">Fuera del trabajo</h2>
+        <div>
+          <p class="offline__lede" data-i18n="off.lede">Soy scout desde los 6 años, así que me gusta mucho estar al aire libre. También juego tenis de mesa.</p>
+          <ul class="offline__list">
+            <li><b data-i18n="off.1">Scout</b><span data-i18n="off.1d">En el Grupo Scout Don Bosco 1 de Riobamba, desde los 6 años.</span></li>
+            <li><b data-i18n="off.2">Aire libre</b><span data-i18n="off.2d">Caminatas, campamentos y salidas fuera de la ciudad.</span></li>
+            <li><b data-i18n="off.3">Tenis de mesa</b><span data-i18n="off.3d">Empecé en la universidad y gané los torneos de la carrera.</span></li>
+          </ul>
+          <!-- Aquí irá una fila de fotos: <div class="photos"><img …></div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact">
+      <div class="wrap">
+        <p class="label mono" data-i18n="contact.label">Contacto</p>
+        <p class="contact__line display" data-i18n="contact.line">¿Hablamos? <em>Escríbeme.</em></p>
+        <p class="contact__text" data-i18n="contact.text">Si tienes una oferta de trabajo, un proyecto o quieres comentar algo de la web, mándame un correo.</p>
+        <a class="contact__mail" href="mailto:fernando@comtex.dev">fernando@comtex.dev</a>
+        <ul class="contact__links mono">
+          <li><a href="https://www.linkedin.com/in/fernando-novillo-aguirre-9b2023171/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Comtex765" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner mono">
+      <span>comtex.dev</span>
+      <span data-i18n="footer">Hecho en Madrid · actualizado dic 2026</span>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

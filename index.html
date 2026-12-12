@@ -40,7 +40,7 @@
       <a href="#" class="logo mono" aria-label="comtex — inicio">comtex</a>
 
       <nav id="menu" class="nav__menu" aria-label="Principal">
-        <a href="#trabajo" data-i18n="nav.work">Trabajo</a>
+        <a href="#trabajo" data-i18n="nav.work">Experiencia</a>
         <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
         <a href="#herramientas" data-i18n="nav.tools">Herramientas</a>
         <a href="#contacto" data-i18n="nav.contact">Contacto</a>
@@ -61,12 +61,13 @@
   <main id="main">
     <!-- INTRO -->
     <section class="intro wrap">
-      <p class="kicker mono"><span data-i18n="intro.kicker">Ingeniero de datos</span> · Madrid · <time id="clock">--:--</time></p>
+      <svg class="sky" id="sky" aria-hidden="true"></svg>
+      <p class="kicker mono"><span data-i18n="intro.kicker">Ingeniero de datos</span> · Madrid <span class="coords" data-i18n="coords">40.42° N · 3.70° O</span> · <time id="clock">--:--</time></p>
       <h1 class="display"><span class="w">Fernando</span> <span class="w">Novillo</span> <em class="w">Aguirre</em></h1>
 
       <div class="intro__grid">
         <div class="intro__text">
-          <p class="lede" data-i18n="intro.lede">Hola, soy Fernando. Soy ingeniero de datos y casi todo mi trabajo ha sido construir pipelines, Data Warehouses y migraciones a la nube. Ahora estoy metiéndome más en machine learning y modelos de predicción.</p>
+          <p class="lede" data-i18n="intro.lede">Hola, soy Fernando, ingeniero de datos. Casi todo mi trabajo ha sido construir pipelines, Data Warehouses y migraciones a la nube; ahora me estoy metiendo en machine learning y modelos de predicción.</p>
           <div class="actions">
             <a href="#proyectos" class="link-arrow" data-i18n="intro.cta1">Ver proyectos</a>
             <a href="mailto:fernando@comtex.dev" class="link-plain">fernando@comtex.dev</a>
@@ -77,7 +78,7 @@
           <h2 id="now-title" class="label mono" data-i18n="now.title">Ahora mismo</h2>
           <ul>
             <li data-i18n="now.1">Cursando el máster en Ciencia de Datos, Big Data e IA en la <abbr title="Universidad Complutense de Madrid">UCM</abbr>.</li>
-            <li data-i18n="now.2">Trabajando en un proyecto con los juegos diarios de LinkedIn.</li>
+            <li data-i18n="now.2">Construyendo un pipeline con los juegos diarios de LinkedIn.</li>
             <li data-i18n="now.3">Buscando trabajo en Data Engineering o Data Science, hasta 30&nbsp;h a la semana.</li>
           </ul>
         </aside>
@@ -99,13 +100,13 @@
     <!-- TRABAJO -->
     <section id="trabajo" class="block">
       <div class="wrap">
-        <h2 class="block__title" data-i18n="work.title">Dónde he trabajado</h2>
+        <h2 class="block__title" data-i18n="work.title">Experiencia</h2>
 
         <article class="role">
           <p class="role__when mono">2025 — 2026</p>
           <div class="role__main">
             <h3>Aliware <span class="role__where" data-i18n="work.1.where">Ingeniero de Datos · Quito, Ecuador</span></h3>
-            <p class="role__ctx" data-i18n="work.1.ctx">Consultora de datos. Trabajé con clientes de retail, finanzas y automoción.</p>
+            <p class="role__ctx" data-i18n="work.1.ctx">Consultora de datos con clientes de retail, finanzas y automoción.</p>
             <ul>
               <li data-i18n="work.1.a">Migré a <b>AWS Glue con PySpark</b> los procesos SQL de una cementera, usando Step Functions, S3 y Redshift. Eran millones de filas de ventas y conseguimos que corrieran un 40&nbsp;% más rápido.</li>
               <li data-i18n="work.1.b">Diseñé y construí el <b>Data Warehouse en SingleStore</b> para una bolsa de valores. Me encargué del modelo dimensional, las cargas ELT con Pentaho, la ingesta en tiempo real y los reportes en Power BI.</li>
@@ -161,7 +162,7 @@
           <article class="other">
             <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.done">terminado · tesis</span></p>
             <h3 data-i18n="proj.gym.t">Recomendador de ejercicios</h3>
-            <p data-i18n="proj.gym.d">Mi proyecto de titulación. Un modelo Random Forest que recomienda ejercicios de gimnasio.</p>
+            <p data-i18n="proj.gym.d">Mi proyecto de titulación: un Random Forest que recomienda ejercicios de gimnasio.</p>
             <p class="role__stack mono">Python · scikit-learn · Random Forest</p>
           </article>
         </div>
@@ -171,7 +172,7 @@
     <!-- HERRAMIENTAS -->
     <section id="herramientas" class="block">
       <div class="wrap">
-        <h2 class="block__title" data-i18n="tools.title">Con qué trabajo</h2>
+        <h2 class="block__title" data-i18n="tools.title">Herramientas</h2>
 
         <dl class="tools">
           <div><dt data-i18n="tools.proc">Procesamiento</dt><dd>PySpark, Spark, Python (pandas, NumPy, scikit-learn), SQL</dd></div>
@@ -195,11 +196,11 @@
       <div class="wrap offline">
         <h2 class="block__title" data-i18n="off.title">Fuera del trabajo</h2>
         <div>
-          <p class="offline__lede" data-i18n="off.lede">Soy scout desde los 6 años, así que me gusta mucho estar al aire libre. También juego tenis de mesa.</p>
+          <p class="offline__lede" data-i18n="off.lede">Cuando no estoy con datos, casi siempre estoy al aire libre.</p>
           <ul class="offline__list">
-            <li><b data-i18n="off.1">Scout</b><span data-i18n="off.1d">En el Grupo Scout Don Bosco 1 de Riobamba, desde los 6 años.</span></li>
+            <li><b data-i18n="off.1">Scout</b><span data-i18n="off.1d">Grupo Scout Don Bosco 1, Riobamba. Desde los 6 años.</span></li>
             <li><b data-i18n="off.2">Aire libre</b><span data-i18n="off.2d">Caminatas, campamentos y salidas fuera de la ciudad.</span></li>
-            <li><b data-i18n="off.3">Tenis de mesa</b><span data-i18n="off.3d">Empecé en la universidad y gané los torneos de la carrera.</span></li>
+            <li><b data-i18n="off.3">Tenis de mesa</b><span data-i18n="off.3d">Empecé en la universidad y gané los torneos de mi carrera.</span></li>
           </ul>
           <!-- Aquí irá una fila de fotos: <div class="photos"><img …></div> -->
         </div>
@@ -211,7 +212,7 @@
       <div class="wrap">
         <p class="label mono" data-i18n="contact.label">Contacto</p>
         <p class="contact__line display" data-i18n="contact.line">¿Hablamos? <em>Escríbeme.</em></p>
-        <p class="contact__text" data-i18n="contact.text">Si tienes una oferta de trabajo, un proyecto o quieres comentar algo de la web, mándame un correo.</p>
+        <p class="contact__text" data-i18n="contact.text">Para una oferta, un proyecto o cualquier comentario sobre la web, escríbeme.</p>
         <a class="contact__mail" href="mailto:fernando@comtex.dev">fernando@comtex.dev</a>
         <ul class="contact__links mono">
           <li><a href="https://www.linkedin.com/in/fernando-novillo-aguirre-9b2023171/" target="_blank" rel="noopener">LinkedIn ↗</a></li>

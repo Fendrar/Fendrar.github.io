@@ -33,7 +33,7 @@
   --muted: #8b93a1;
   --line: #2a313c;
   --accent: #ff8a5c;
-  --mark: transparent;
+  --mark: rgba(255, 138, 92, .16);
   --ok: #6fd39a;
   --warn: #f5c26b;
   --cell: #1f252e;
@@ -68,8 +68,12 @@ abbr { text-decoration: none; }
 .display { font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; line-height: 1; }
 
 /* El apellido: resaltador lima de día, cursiva naranja de noche */
-.display em { font-style: normal; color: var(--text); background: linear-gradient(var(--mark), var(--mark)) 0 62% / 100% 70% no-repeat; padding: 0 .08em; }
-[data-theme="dark"] .display em { font-style: italic; font-weight: 400; color: var(--accent); background: none; padding: 0; }
+/* Misma forma en los dos modos (cursiva, mismo peso); solo cambia el color.
+   De día lleva además un trazo de resaltador debajo, que no mueve nada. */
+.display em {
+  font-style: italic; font-weight: 400; color: var(--accent);
+  background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% .28em no-repeat;
+}
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 100; background: var(--text); color: var(--bg); padding: 8px 12px; }
@@ -136,7 +140,24 @@ abbr { text-decoration: none; }
 .link-plain:hover { border-color: var(--accent); color: var(--text); }
 
 /* ---------- Intro ---------- */
-.intro { padding-top: 64px; padding-bottom: 24px; }
+.intro { padding-top: 64px; padding-bottom: 24px; position: relative; }
+.intro > *:not(.sky) { position: relative; z-index: 1; }
+.kicker .coords { color: var(--muted); opacity: .8; margin: 0 .2em; }
+
+/* Cielo: una constelación pequeña detrás del nombre.
+   De día parecen puntos de un gráfico; de noche, estrellas. */
+.sky { position: absolute; top: 0; right: 0; width: 46%; height: 360px; z-index: 0; pointer-events: none; overflow: visible; }
+.sky circle { fill: var(--text); opacity: var(--o, .35); }
+.sky .bright { fill: var(--accent); opacity: .9; }
+.sky line { stroke: var(--muted); stroke-width: 1; opacity: .35; stroke-dasharray: 3 4; }
+.sky text { font: 10px var(--mono); fill: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+[data-theme="dark"] .sky circle { opacity: calc(var(--o, .35) + .25); }
+.motion .sky circle { animation: twinkle var(--t, 4s) ease-in-out var(--dl, 0s) infinite; }
+.motion .sky circle.bright { animation: none; }
+.motion .sky line { stroke-dashoffset: 60; animation: draw 2.4s ease .6s forwards; }
+@keyframes twinkle { 50% { opacity: .08; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (max-width: 860px) { .sky { width: 70%; height: 260px; opacity: .7; } }
 .kicker { color: var(--muted); font-size: .78rem; margin-bottom: 18px; }
 .kicker::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .kicker time { color: var(--text-2); }

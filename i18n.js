@@ -4,18 +4,20 @@ window.I18N_EN = {
   "meta.desc": "Fernando Novillo Aguirre, data engineer in Madrid. ETL/ELT pipelines, data warehouses, PySpark, AWS and Azure.",
   skip: "Skip to content",
 
-  "nav.work": "Work",
+  "nav.work": "Experience",
   "nav.projects": "Projects",
   "nav.tools": "Tools",
   "nav.contact": "Contact",
 
+  "coords": "40.42° N · 3.70° W",
+  "sky.today": "today",
   "intro.kicker": "Data engineer",
-  "intro.lede": "Hi, I'm Fernando. I'm a data engineer, and most of my work has been building pipelines, data warehouses and cloud migrations. Now I'm getting more into machine learning and predictive models.",
+  "intro.lede": "Hi, I'm Fernando, a data engineer. Most of my work has been building pipelines, data warehouses and cloud migrations; now I'm getting into machine learning and predictive models.",
   "intro.cta1": "See projects",
 
   "now.title": "Right now",
   "now.1": "Doing a master's in Data Science, Big Data and AI at <abbr title=\"Complutense University of Madrid\">UCM</abbr>.",
-  "now.2": "Working on a project with LinkedIn's daily games.",
+  "now.2": "Building a pipeline with LinkedIn's daily games.",
   "now.3": "Looking for a Data Engineering or Data Science job, up to 30&nbsp;h a week.",
 
   "fig.cols": "metric, where, result",
@@ -28,9 +30,9 @@ window.I18N_EN = {
   "fig.2": "run time",
   "fig.3": "automated reports",
 
-  "work.title": "Where I've worked",
+  "work.title": "Experience",
   "work.1.where": "Data Engineer · Quito, Ecuador",
-  "work.1.ctx": "Data consultancy. I worked with clients in retail, finance and automotive.",
+  "work.1.ctx": "Data consultancy with clients in retail, finance and automotive.",
   "work.1.a": "Migrated a cement company's SQL processes to <b>AWS Glue with PySpark</b>, using Step Functions, S3 and Redshift. Millions of sales rows, and we got them running 40&nbsp;% faster.",
   "work.1.b": "Designed and built a <b>SingleStore data warehouse</b> for a stock exchange. I handled the dimensional model, ELT loads with Pentaho, real-time ingestion and the Power BI reports.",
   "work.1.c": "Led the migration of Alteryx workflows to <b>Azure Data Factory, Microsoft Fabric</b> and Talend Cloud. Processing times dropped by more than 50&nbsp;%.",
@@ -53,9 +55,9 @@ window.I18N_EN = {
   "proj.s4d": "the next day's difficulty",
   "proj.cal": "Each square will be a day of games. No data yet.",
   "proj.gym.t": "Exercise recommender",
-  "proj.gym.d": "My degree project. A Random Forest model that recommends gym exercises.",
+  "proj.gym.d": "My degree project: a Random Forest that recommends gym exercises.",
 
-  "tools.title": "What I work with",
+  "tools.title": "Tools",
   "tools.proc": "Processing",
   "tools.orch": "ETL & orchestration",
   "tools.data": "Data & BI",
@@ -69,9 +71,9 @@ window.I18N_EN = {
   "edu.cert": "Certification",
 
   "off.title": "Outside work",
-  "off.lede": "I've been a scout since I was 6, so I really like being outdoors. I also play table tennis.",
+  "off.lede": "When I'm not working with data, I'm usually outdoors.",
   "off.1": "Scouting",
-  "off.1d": "In the Don Bosco 1 Scout Group in Riobamba, since I was 6.",
+  "off.1d": "Don Bosco 1 Scout Group, Riobamba. Since I was 6.",
   "off.2": "Outdoors",
   "off.2d": "Hikes, camping and trips outside the city.",
   "off.3": "Table tennis",
@@ -79,6 +81,6 @@ window.I18N_EN = {
 
   "contact.label": "Contact",
   "contact.line": "Let's talk. <em>Email me.</em>",
-  "contact.text": "If you have a job offer, a project or want to say something about the site, send me an email.",
+  "contact.text": "For a job offer, a project or any comment about the site, email me.",
   "footer": "Made in Madrid · updated Dec 2026",
 };

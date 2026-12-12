@@ -60,9 +60,9 @@ const svgAdd = (svg, tag, attrs, text) => {
 let seed = 7;
 const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
-function starField(svg, W, H, n) {
+function starField(svg, W, H, n, allowBig = true) {
   for (let i = 0; i < n; i++) {
-    const big = rand() < 0.12;
+    const big = allowBig && rand() < 0.12;
     const c = svgAdd(svg, "circle", { cx: (rand() * W).toFixed(1), cy: (rand() * H).toFixed(1), r: (big ? 1.6 + rand() : 0.6 + rand() * 0.9).toFixed(2) });
     c.style.setProperty("--o", (big ? 0.7 : 0.25 + rand() * 0.4).toFixed(2));
     c.style.setProperty("--t", (2.5 + rand() * 4).toFixed(1) + "s");
@@ -76,10 +76,35 @@ function starField(svg, W, H, n) {
   const W = 1200, H = 520;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  starField(svg, W, H, 120);
+  starField(svg, W, H, 120, false);
   // Una estrella fugaz de vez en cuando
   svgAdd(svg, "line", { class: "shoot", x1: 980, y1: 40, x2: 1080, y2: 10 });
 })();
+
+/* ---------- Cohete: easter egg ----------
+   Sale del punto "hoy" al hacer clic. Y de vez en cuando cruza solo el cielo. */
+const rocket = document.getElementById("rocket");
+let flying = false;
+function fly(x1, y1, x2, y2, ms) {
+  if (!rocket || flying || !rocket.animate) return;
+  if (!document.documentElement.classList.contains("motion")) return;
+  flying = true;
+  const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + 90;
+  const mx = (x1 + x2) / 2 + (y2 - y1) * 0.15, my = (y1 + y2) / 2 - (x2 - x1) * 0.15;
+  const at = (x, y, o) => ({ transform: `translate(${x - 13}px, ${y - 22}px) rotate(${ang}deg)`, opacity: o });
+  rocket.animate([at(x1, y1, 0), at(x1, y1, 1), at(mx, my, 1), at(x2, y2, 1), at(x2, y2, 0)],
+    { duration: ms, easing: "ease-in", fill: "forwards" }).onfinish = () => { flying = false; };
+}
+function launchRocket(fromEl) {
+  const r = fromEl.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  fly(x, y, x + innerWidth * 0.35, -120, 2200);
+}
+// Pasada ocasional por el cielo del encabezado
+setInterval(() => {
+  if (document.hidden || scrollY > 300 || Math.random() > 0.35) return;
+  fly(-40, innerHeight * 0.55, innerWidth + 40, innerHeight * 0.1, 5200);
+}, 20000);
 
 (function trajectory() {
   const svg = document.getElementById("trajectory");
@@ -108,6 +133,12 @@ function starField(svg, W, H, n) {
       const anim = svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
         path: `M ${s.x + 16} ${s.y} a 16 16 0 1 1 -32 0 a 16 16 0 1 1 32 0` });
       anim; // la luna da vueltas alrededor de "hoy"
+    }
+    if (s.now) {
+      const hit = svgAdd(svg, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": "🚀" });
+      const go = () => launchRocket(hit);
+      hit.addEventListener("click", go);
+      hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     }
     svgAdd(svg, "circle", { class: s.now ? "stop now" : "stop", cx: s.x, cy: s.y, r: s.now ? 5 : 4 });
     if (s.year) svgAdd(svg, "text", { class: "yr", x: s.x, y: s.y + 26, "text-anchor": "middle" }, s.year);

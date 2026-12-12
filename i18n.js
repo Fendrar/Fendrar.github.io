@@ -76,13 +76,17 @@ window.I18N_EN = {
   "edu.cert": "Certification",
 
   "off.title": "Outside work",
-  "off.lede": "When I'm not working with data, I'm usually outdoors.",
+  "off.lede": "Away from data: scouting, the outdoors, table tennis, Rubik's cubes and a real passion for space.",
   "off.1": "Scouting",
   "off.1d": "Don Bosco 1 Scout Group, Riobamba. Since I was 6.",
   "off.2": "Outdoors",
   "off.2d": "Hikes, camping and trips outside the city.",
   "off.3": "Table tennis",
   "off.3d": "Started at university and won my degree's tournaments.",
+  "off.4": "Space",
+  "off.4d": "I love anything to do with space.",
+  "off.5": "Rubik's cubes",
+  "off.5d": "I solve them for fun.",
 
   "contact.label": "Contact",
   "contact.line": "Let's talk. <em>Email me.</em>",

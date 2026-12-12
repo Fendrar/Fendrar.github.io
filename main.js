@@ -47,38 +47,75 @@ function updateClock() {
 }
 setInterval(updateClock, 30_000);
 
-/* ---------- Cielo del encabezado ---------- */
-(function drawSky() {
-  const svg = document.getElementById("sky");
-  if (!svg) return;
-  const NS = "http://www.w3.org/2000/svg";
-  const W = 500, H = 360;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  // Azar con semilla fija: el mismo cielo para todos
-  let a = 7;
-  const rand = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
-  const add = (tag, attrs) => {
-    const el = document.createElementNS(NS, tag);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    svg.appendChild(el);
-    return el;
-  };
-  // Constelación: cinco puntos unidos, como una serie de datos que sube
-  const pts = [[70, 250], [150, 205], [235, 220], [320, 140], [420, 70]];
-  pts.slice(1).forEach((p, i) => add("line", { x1: pts[i][0], y1: pts[i][1], x2: p[0], y2: p[1] }));
-  // Estrellas de fondo
-  for (let i = 0; i < 46; i++) {
-    const c = add("circle", { cx: (rand() * W).toFixed(1), cy: (rand() * H).toFixed(1), r: (0.6 + rand() * 1.2).toFixed(2) });
-    c.style.setProperty("--o", (0.15 + rand() * 0.35).toFixed(2));
-    c.style.setProperty("--t", (3 + rand() * 4).toFixed(1) + "s");
+/* ---------- Cielo: estrellas del encabezado + constelación de trayectoria ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const svgAdd = (svg, tag, attrs, text) => {
+  const el = document.createElementNS(NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (text != null) el.textContent = text;
+  svg.appendChild(el);
+  return el;
+};
+// Azar con semilla fija: el mismo cielo para todos
+let seed = 7;
+const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+function starField(svg, W, H, n) {
+  for (let i = 0; i < n; i++) {
+    const big = rand() < 0.12;
+    const c = svgAdd(svg, "circle", { cx: (rand() * W).toFixed(1), cy: (rand() * H).toFixed(1), r: (big ? 1.6 + rand() : 0.6 + rand() * 0.9).toFixed(2) });
+    c.style.setProperty("--o", (big ? 0.7 : 0.25 + rand() * 0.4).toFixed(2));
+    c.style.setProperty("--t", (2.5 + rand() * 4).toFixed(1) + "s");
     c.style.setProperty("--dl", (rand() * 4).toFixed(1) + "s");
   }
-  pts.forEach(([x, y], i) => add("circle", { cx: x, cy: y, r: i === pts.length - 1 ? 3.6 : 2.4, class: i === pts.length - 1 ? "bright" : "" }));
-  const label = add("text", { x: 432, y: 64 });
-  label.textContent = "hoy";
-  label.setAttribute("data-i18n", "sky.today");
-  nodes.push(label);
-  ES["sky.today"] = "hoy";
+}
+
+(function heroSky() {
+  const svg = document.getElementById("sky");
+  if (!svg) return;
+  const W = 1200, H = 520;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  starField(svg, W, H, 120);
+  // Una estrella fugaz de vez en cuando
+  svgAdd(svg, "line", { class: "shoot", x1: 980, y1: 40, x2: 1080, y2: 10 });
+})();
+
+(function trajectory() {
+  const svg = document.getElementById("trajectory");
+  if (!svg) return;
+  // En móvil el lienzo es más estrecho para que los textos no queden diminutos
+  const narrow = window.matchMedia("(max-width: 640px)").matches;
+  const W = narrow ? 560 : 1000, H = narrow ? 230 : 200;
+  const sx = narrow ? 0.5 : 1, oy = narrow ? 20 : 0;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  starField(svg, W, H, narrow ? 40 : 60);
+  // Etapas: año, lugar (traducible) y posición
+  const stops = [
+    { x: 70,  y: 150, year: "2020", key: "traj.1", es: "Riobamba · ESPOCH" },
+    { x: 300, y: 122, year: "2024", key: "traj.2", es: "Prácticas de datos" },
+    { x: 530, y: 96,  year: "2025", key: "traj.3", es: "Aliware · Quito" },
+    { x: 760, y: 70,  year: "2026", key: "traj.4", es: "Madrid · UCM" },
+    { x: 930, y: 40,  year: "",     key: "traj.5", es: "hoy", now: true },
+  ];
+  stops.forEach((s) => { s.x = Math.round(s.x * sx + (narrow ? 10 : 0)); s.y += oy; });
+  const path = stops.map((s, i) => (i ? "L" : "M") + s.x + " " + s.y).join(" ");
+  svgAdd(svg, "path", { class: "route", d: path });
+  stops.forEach((s) => {
+    if (s.now) {
+      svgAdd(svg, "circle", { class: "ring", cx: s.x, cy: s.y, r: 16 });
+      const moon = svgAdd(svg, "circle", { class: "moon", r: 2.6, cx: 0, cy: 0 });
+      const anim = svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
+        path: `M ${s.x + 16} ${s.y} a 16 16 0 1 1 -32 0 a 16 16 0 1 1 32 0` });
+      anim; // la luna da vueltas alrededor de "hoy"
+    }
+    svgAdd(svg, "circle", { class: s.now ? "stop now" : "stop", cx: s.x, cy: s.y, r: s.now ? 5 : 4 });
+    if (s.year) svgAdd(svg, "text", { class: "yr", x: s.x, y: s.y + 26, "text-anchor": "middle" }, s.year);
+    const t = svgAdd(svg, "text", { class: s.now ? "pl nowlbl" : "pl", x: s.now ? s.x + (narrow ? -26 : 26) : s.x, y: s.now ? s.y + 5 : s.y + 42, "text-anchor": s.now ? (narrow ? "end" : "start") : "middle" }, s.es);
+    t.setAttribute("data-i18n", s.key);
+    nodes.push(t);
+    ES[s.key] = s.es;
+  });
 })();
 
 /* ---------- Calendario vacío del proyecto ---------- */

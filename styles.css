@@ -15,6 +15,7 @@
   --warn: #b7791f;
   --cell: #e6e9e2;
   --dot: #d6dbd2;
+  --star: #3f463e;
 
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
@@ -38,6 +39,7 @@
   --warn: #f5c26b;
   --cell: #1f252e;
   --dot: rgba(255, 255, 255, .04);
+  --star: #f4efe4;
   color-scheme: dark;
 }
 
@@ -144,20 +146,33 @@ abbr { text-decoration: none; }
 .intro > *:not(.sky) { position: relative; z-index: 1; }
 .kicker .coords { color: var(--muted); opacity: .8; margin: 0 .2em; }
 
-/* Cielo: una constelación pequeña detrás del nombre.
-   De día parecen puntos de un gráfico; de noche, estrellas. */
-.sky { position: absolute; top: 0; right: 0; width: 46%; height: 360px; z-index: 0; pointer-events: none; overflow: visible; }
-.sky circle { fill: var(--text); opacity: var(--o, .35); }
-.sky .bright { fill: var(--accent); opacity: .9; }
-.sky line { stroke: var(--muted); stroke-width: 1; opacity: .35; stroke-dasharray: 3 4; }
-.sky text { font: 10px var(--mono); fill: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
-[data-theme="dark"] .sky circle { opacity: calc(var(--o, .35) + .25); }
-.motion .sky circle { animation: twinkle var(--t, 4s) ease-in-out var(--dl, 0s) infinite; }
-.motion .sky circle.bright { animation: none; }
-.motion .sky line { stroke-dashoffset: 60; animation: draw 2.4s ease .6s forwards; }
-@keyframes twinkle { 50% { opacity: .08; } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@media (max-width: 860px) { .sky { width: 70%; height: 260px; opacity: .7; } }
+/* Cielo: estrellas detrás del encabezado.
+   De día son puntos de tinta, de noche estrellas. */
+.sky { position: absolute; inset: -40px -50vw 0; width: auto; height: auto; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent); }
+.sky circle, .orbit circle:not(.stop):not(.ring):not(.moon) { fill: var(--star); opacity: var(--o, .4); }
+.motion .sky circle, .motion .orbit circle:not(.stop):not(.ring):not(.moon) { animation: twinkle var(--t, 4s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes twinkle { 50% { opacity: .1; } }
+.sky .shoot { stroke: var(--star); stroke-width: 1.4; stroke-linecap: round; opacity: 0; }
+.motion .sky .shoot { stroke-dasharray: 110; stroke-dashoffset: 110; animation: shoot 9s ease-in 2s infinite; }
+@keyframes shoot { 0% { stroke-dashoffset: 110; opacity: 0; } 2% { opacity: .9; } 7% { stroke-dashoffset: -110; opacity: 0; } 100% { stroke-dashoffset: -110; opacity: 0; } }
+
+/* Constelación de trayectoria */
+.orbit { margin-top: 48px; }
+.orbit .label { margin-bottom: 4px; }
+.orbit svg { display: block; width: 100%; height: auto; overflow: visible; }
+.orbit .route { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 6; opacity: .8; }
+.motion .orbit .route { animation: march 1.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -20; } }
+.orbit .stop { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.orbit .stop.now { fill: var(--accent); }
+.orbit .ring { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .35; }
+.orbit .moon { fill: var(--accent); }
+.orbit .yr { font: 500 13px var(--mono); fill: var(--text); }
+.orbit .pl { font: 12px var(--sans); fill: var(--muted); }
+.orbit .nowlbl { font: 500 12px var(--mono); fill: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+@media (max-width: 640px) { .orbit .pl:not(.nowlbl) { display: none; } .orbit .yr { font-size: 20px; } .orbit .nowlbl { font-size: 18px; } }
 .kicker { color: var(--muted); font-size: .78rem; margin-bottom: 18px; }
 .kicker::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .kicker time { color: var(--text-2); }

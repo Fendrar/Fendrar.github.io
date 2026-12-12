@@ -10,7 +10,12 @@ window.I18N_EN = {
   "nav.contact": "Contact",
 
   "coords": "40.42° N · 3.70° W",
-  "sky.today": "today",
+  "traj.title": "Trajectory",
+  "traj.1": "Riobamba · ESPOCH",
+  "traj.2": "Data internship",
+  "traj.3": "Aliware · Quito",
+  "traj.4": "Madrid · UCM",
+  "traj.5": "today",
   "intro.kicker": "Data engineer",
   "intro.lede": "Hi, I'm Fernando, a data engineer. Most of my work has been building pipelines, data warehouses and cloud migrations; now I'm getting into machine learning and predictive models.",
   "intro.cta1": "See projects",

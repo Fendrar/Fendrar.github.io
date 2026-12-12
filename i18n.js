@@ -52,8 +52,6 @@ window.I18N_EN = {
   "proj.s4": "Predict",
   "proj.s4d": "the next day's difficulty",
   "proj.cal": "Each square will be a day of games. No data yet.",
-  "proj.music.t": "Music knowledge graph",
-  "proj.music.d": "A pipeline that stores artists, genres and collaborations in a graph to see how they connect.",
   "proj.gym.t": "Exercise recommender",
   "proj.gym.d": "My degree project. A Random Forest model that recommends gym exercises.",
 
@@ -61,7 +59,7 @@ window.I18N_EN = {
   "tools.proc": "Processing",
   "tools.orch": "ETL & orchestration",
   "tools.data": "Data & BI",
-  "tools.data.d": "SingleStore, PostgreSQL, Neo4j, Power BI, Looker Studio, dimensional modelling, Medallion architecture, Lakehouse",
+  "tools.data.d": "SingleStore, PostgreSQL, Power BI, Looker Studio, dimensional modelling, Medallion architecture, Lakehouse",
   "tools.other": "Everything else",
   "tools.other.d": "Docker, Git. Native Spanish, English B1.",
 

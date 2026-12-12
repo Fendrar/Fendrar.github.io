@@ -223,7 +223,7 @@ abbr { text-decoration: none; }
 .calendar__grid i.today { background: var(--accent); }
 .calendar figcaption { color: var(--muted); margin-top: 10px; }
 
-.others { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
 .other { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
 .other h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin-bottom: 6px; }
 .other p:not(.status):not(.role__stack) { color: var(--text-2); }

@@ -60,6 +60,7 @@ window.I18N_EN = {
   "proj.s4d": "the next day's difficulty",
   "proj.cal": "Each square will be a day of games. No data yet.",
   "proj.gym.t": "Exercise recommender",
+  "proj.more": "More projects on GitHub",
   "proj.gym.d": "My degree project: a Random Forest that recommends gym exercises.",
 
   "tools.title": "Tools",

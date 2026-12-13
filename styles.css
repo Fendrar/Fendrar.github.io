@@ -396,3 +396,8 @@ abbr { text-decoration: none; }
   .feature { padding: 22px 18px; }
   .other { padding: 20px 18px; }
 }
+
+/* Enlace a más proyectos */
+.more { margin-top: 20px; text-align: right; font-size: .82rem; }
+.more__link { color: var(--muted); text-decoration: none; border-bottom: 1px dashed var(--line); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.more__link:hover { color: var(--accent); border-color: var(--accent); }

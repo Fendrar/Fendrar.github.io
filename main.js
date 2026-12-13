@@ -203,10 +203,11 @@ burger.addEventListener("click", () => {
   const open = menu.classList.toggle("is-open");
   burger.setAttribute("aria-expanded", String(open));
 });
-menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-  menu.classList.remove("is-open");
-  burger.setAttribute("aria-expanded", "false");
-}));
+const closeMenu = () => { menu.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); };
+menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+// Cerrar con Escape o tocando fuera del menú
+addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { closeMenu(); burger.focus(); } });
+addEventListener("click", (e) => { if (menu.classList.contains("is-open") && !nav.contains(e.target)) closeMenu(); });
 
 const links = [...menu.querySelectorAll('a[href^="#"]')];
 const io = new IntersectionObserver((entries) => {

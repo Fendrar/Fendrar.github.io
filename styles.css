@@ -120,7 +120,11 @@ abbr { text-decoration: none; }
     flex-direction: column; gap: 0; padding: 4px 24px 16px;
     background: var(--bg); border-bottom: 1px solid var(--line);
   }
-  .nav__menu.is-open { display: flex; }
+  .nav__menu.is-open { display: flex; animation: menu-in .28s ease both; }
+  .nav__menu.is-open a { animation: link-in .35s ease both; }
+  .nav__menu.is-open a:nth-child(2) { animation-delay: .04s; }
+  .nav__menu.is-open a:nth-child(3) { animation-delay: .08s; }
+  .nav__menu.is-open a:nth-child(4) { animation-delay: .12s; }
   .nav__menu a { padding: 12px 0; font-size: .8rem; border-bottom: 1px solid var(--line); }
   .nav__burger[aria-expanded="true"] span:first-child { transform: translateY(2.25px) rotate(45deg); }
   .nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-2.25px) rotate(-45deg); }
@@ -468,3 +472,7 @@ abbr { text-decoration: none; }
 @media print { .role__main::before, .role__main::after { display: none; } .role__main { padding-left: 0; } .motion .role ul li { opacity: 1 !important; transform: none !important; } }
 .role__main .chips li { padding: 3px 9px; margin: 0; max-width: none; }
 .role__main .chips li::before { content: none; }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes link-in { from { opacity: 0; transform: translateX(-10px); } }
+@media (prefers-reduced-motion: reduce) { .nav__menu.is-open, .nav__menu.is-open a { animation: none; } }

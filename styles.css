@@ -505,3 +505,7 @@ abbr { text-decoration: none; }
 .motion .steps.is-in li:nth-child(4) > * { transition-delay: .75s; }
 @media (max-width: 700px) { .steps::after { display: none; } }
 @media print { .steps::after { display: none; } .motion .steps li > * { opacity: 1 !important; transform: none !important; } }
+
+/* Selección de texto y barra de scroll con los colores del tema */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text); }
+html { scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; scrollbar-width: thin; }

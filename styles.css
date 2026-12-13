@@ -488,3 +488,20 @@ abbr { text-decoration: none; }
 .totop.is-launch svg { animation: liftoff .7s cubic-bezier(.5, 0, .9, .4) forwards; }
 @keyframes liftoff { 30% { transform: translateY(2px); } 100% { transform: translateY(-60px); opacity: 0; } }
 @media print { .totop { display: none !important; } }
+
+/* ---------- Pasos del proyecto: un dato que recorre el pipeline ---------- */
+.steps { position: relative; }
+.steps li { transition: background-color .2s; }
+.steps li:hover { background: var(--surface-2); }
+.steps li:hover .mono { color: var(--accent); }
+.steps::after { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); opacity: 0; }
+.motion .steps.is-in::after { animation: packet 4.5s cubic-bezier(.45, 0, .55, 1) 1.4s infinite; }
+@keyframes packet { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
+.motion .steps li > * { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.motion .steps.is-in li > * { opacity: 1; transform: none; }
+.motion .steps.is-in li:nth-child(2) > * { transition-delay: .25s; }
+.motion .steps.is-in li:nth-child(3) > * { transition-delay: .5s; }
+.motion .steps.is-in li:nth-child(4) > * { transition-delay: .75s; }
+@media (max-width: 700px) { .steps::after { display: none; } }
+@media print { .steps::after { display: none; } .motion .steps li > * { opacity: 1 !important; transform: none !important; } }

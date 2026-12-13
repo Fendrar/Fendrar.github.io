@@ -21,6 +21,8 @@ function setLang(lang, save) {
   root.lang = lang;
   langBtn.textContent = lang === "en" ? "ES" : "EN";
   langBtn.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Switch to English");
+  const tt = document.getElementById("totop");
+  if (tt) tt.setAttribute("aria-label", lang === "en" ? "Back to top" : "Volver arriba");
   if (save) localStorage.setItem("lang", lang);
   updateClock();
 }
@@ -241,6 +243,24 @@ links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.obser
     }, { passive: true });
   }
   addEventListener("scroll", () => { if (scrollY < 1000) kick(); }, { passive: true });
+})();
+
+/* ---------- Volver arriba ---------- */
+(function toTop() {
+  const btn = document.getElementById("totop");
+  if (!btn) return;
+  const toggle = () => btn.classList.toggle("is-on", scrollY > innerHeight * 1.2);
+  addEventListener("scroll", toggle, { passive: true });
+  toggle();
+  btn.addEventListener("click", () => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) {
+      btn.classList.add("is-launch");
+      setTimeout(() => btn.classList.remove("is-launch"), 900);
+    }
+    scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    document.querySelector(".logo").focus({ preventScroll: true });
+  });
 })();
 
 /* ---------- Copiar el correo ---------- */

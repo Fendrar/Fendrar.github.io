@@ -476,3 +476,15 @@ abbr { text-decoration: none; }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes link-in { from { opacity: 0; transform: translateX(-10px); } }
 @media (prefers-reduced-motion: reduce) { .nav__menu.is-open, .nav__menu.is-open a { animation: none; } }
+
+/* Volver arriba: un cohetito que despega */
+.totop { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s, border-color .2s, color .2s; }
+.totop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.totop svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.totop:hover { border-color: var(--accent); color: var(--accent); }
+.totop:hover svg { transform: translateY(-3px); }
+.totop.is-launch svg { animation: liftoff .7s cubic-bezier(.5, 0, .9, .4) forwards; }
+@keyframes liftoff { 30% { transform: translateY(2px); } 100% { transform: translateY(-60px); opacity: 0; } }
+@media print { .totop { display: none !important; } }

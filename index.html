@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=b154c1b8" />
+  <link rel="stylesheet" href="styles.css?v=c820cd4c" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -234,11 +234,26 @@
         <h2 class="block__title" data-i18n="tools.title">Herramientas</h2>
 
         <dl class="tools">
-          <div><dt data-i18n="tools.proc">Procesamiento</dt><dd>PySpark, Spark, Python (pandas, NumPy, scikit-learn), SQL</dd></div>
-          <div><dt>Cloud</dt><dd>AWS (Glue, S3, Redshift, Step Functions), Azure (Data Factory, Fabric), GCP (BigQuery)</dd></div>
-          <div><dt data-i18n="tools.orch">ETL y orquestación</dt><dd>Apache Airflow, Talend Cloud, Pentaho, Node-RED</dd></div>
-          <div><dt data-i18n="tools.data">Datos y BI</dt><dd data-i18n="tools.data.d">SingleStore, PostgreSQL, Power BI, Looker Studio, modelado dimensional, arquitectura Medallion, Lakehouse</dd></div>
-          <div><dt data-i18n="tools.other">Lo demás</dt><dd data-i18n="tools.other.d">Docker, Git. Español nativo, inglés B1.</dd></div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg><span data-i18n="tools.proc">Procesamiento</span></dt>
+            <dd><ul class="chips"><li style="--i:0">PySpark</li><li style="--i:1">Spark</li><li style="--i:2">Python</li><li style="--i:3">pandas</li><li style="--i:4">NumPy</li><li style="--i:5">scikit-learn</li><li style="--i:6">SQL</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 9.3 4.6 4.6 0 0 0 7 18.5z"/></svg><span >Cloud</span></dt>
+            <dd><ul class="chips"><li style="--i:0">AWS Glue</li><li style="--i:1">S3</li><li style="--i:2">Redshift</li><li style="--i:3">Step Functions</li><li style="--i:4">Azure Data Factory</li><li style="--i:5">Microsoft Fabric</li><li style="--i:6">BigQuery</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6c5 0 5 6 10 6M7 18c5 0 5-6 10-6"/></svg><span data-i18n="tools.orch">ETL y orquestación</span></dt>
+            <dd><ul class="chips"><li style="--i:0">Apache Airflow</li><li style="--i:1">Talend Cloud</li><li style="--i:2">Pentaho</li><li style="--i:3">Node-RED</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span data-i18n="tools.data">Datos y BI</span></dt>
+            <dd><ul class="chips"><li style="--i:0">SingleStore</li><li style="--i:1">PostgreSQL</li><li style="--i:2">Power BI</li><li style="--i:3">Looker Studio</li><li style="--i:4" data-i18n="tools.c1">Modelado dimensional</li><li style="--i:5" data-i18n="tools.c2">Arquitectura Medallion</li><li style="--i:6">Lakehouse</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 10 3 2-3 2M13 15h4"/></svg><span data-i18n="tools.other">Lo demás</span></dt>
+            <dd><ul class="chips"><li style="--i:0">Docker</li><li style="--i:1">Git</li><li style="--i:2" data-i18n="tools.c3">Español nativo</li><li style="--i:3" data-i18n="tools.c4">Inglés B1</li></ul></dd>
+          </div>
         </dl>
 
         <h3 class="sub" data-i18n="edu.title">Formación</h3>
@@ -293,7 +308,7 @@
   <div class="rocket" id="rocket" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none">
     <svg viewBox="0 0 26 44" width="26" height="44"><path class="flame" d="M9 34 Q13 46 17 34 Z" fill="#ffb347"/><path d="M13 1 C21 8 21 22 18 34 H8 C5 22 5 8 13 1 Z" fill="var(--text)"/><circle cx="13" cy="15" r="3.4" fill="var(--accent)"/><path d="M8 25 L2 34 L8 33 Z M18 25 L24 34 L18 33 Z" fill="var(--accent)"/></svg>
   </div>
-  <script src="i18n.js?v=98045cc4"></script>
+  <script src="i18n.js?v=1bd5b6f7"></script>
   <script src="main.js?v=7d9a4ed1"></script>
 </body>
 </html>

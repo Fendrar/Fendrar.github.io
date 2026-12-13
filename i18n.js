@@ -66,9 +66,11 @@ window.I18N_EN = {
   "tools.proc": "Processing",
   "tools.orch": "ETL & orchestration",
   "tools.data": "Data & BI",
-  "tools.data.d": "SingleStore, PostgreSQL, Power BI, Looker Studio, dimensional modelling, Medallion architecture, Lakehouse",
   "tools.other": "Everything else",
-  "tools.other.d": "Docker, Git. Native Spanish, English B1.",
+  "tools.c1": "Dimensional modelling",
+  "tools.c2": "Medallion architecture",
+  "tools.c3": "Native Spanish",
+  "tools.c4": "English B1",
 
   "edu.title": "Education",
   "edu.1": "Master's in Data Science, Big Data and AI",

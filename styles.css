@@ -557,3 +557,13 @@ main, .nav__menu, footer { transition: opacity .18s ease, filter .18s ease; }
 .now li:nth-child(3)::before { transition: transform .6s ease; }
 .now li:nth-child(3):hover::before { transform: rotate(90deg); }
 @keyframes ico-in { from { transform: scale(0) rotate(-30deg); } }
+
+/* Cifras de la tesis */
+.mini { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 16px 0 4px; }
+.mini div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.mini dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.mini dd { margin: 0; font-size: 1.35rem; color: var(--accent); }
+.other__link { margin-top: 16px; font-size: .78rem; }
+.other__link a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed var(--line); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.other__link a:hover { color: var(--accent); border-color: var(--accent); }
+@media print { .other__link a::after { content: " (" attr(href) ")"; } }

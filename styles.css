@@ -537,3 +537,7 @@ main { counter-reset: sec; }
   opacity: 0; transition: opacity .15s, transform .08s ease-out; }
 .cal-tip.is-on { opacity: 1; }
 @media print { .cal-tip { display: none; } }
+
+/* Fundido al cambiar de idioma */
+main, .nav__menu, footer { transition: opacity .18s ease, filter .18s ease; }
+.lang-swap main, .lang-swap .nav__menu, .lang-swap footer { opacity: 0; filter: blur(3px); }

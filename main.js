@@ -26,7 +26,16 @@ function setLang(lang, save) {
   if (save) localStorage.setItem("lang", lang);
   updateClock();
 }
-langBtn.addEventListener("click", () => setLang(root.lang === "en" ? "es" : "en", true));
+// Cambio de idioma con un fundido corto: el texto se apaga, cambia y vuelve
+langBtn.addEventListener("click", () => {
+  const next = root.lang === "en" ? "es" : "en";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setLang(next, true);
+  root.classList.add("lang-swap");
+  setTimeout(() => {
+    setLang(next, true);
+    requestAnimationFrame(() => root.classList.remove("lang-swap"));
+  }, 180);
+});
 
 /* ---------- Tema ---------- */
 const themeBtn = document.getElementById("theme-toggle");

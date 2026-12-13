@@ -219,6 +219,30 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
 
+/* ---------- Paralaje del cielo ----------
+   Las estrellas se mueven un poco con el ratón y más lento que el scroll,
+   como si estuvieran lejos. Solo con ratón y sin "reducir movimiento". */
+(function parallax() {
+  const sky = document.getElementById("sky");
+  if (!sky || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  const frame = () => {
+    tx += (mx - tx) * 0.08; ty += (my - ty) * 0.08;
+    const sy = Math.min(scrollY, 900) * 0.25;
+    sky.style.transform = `translate3d(${tx.toFixed(2)}px, ${(ty + sy).toFixed(2)}px, 0)`;
+    raf = Math.abs(mx - tx) > 0.1 || Math.abs(my - ty) > 0.1 ? requestAnimationFrame(frame) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  if (matchMedia("(pointer: fine)").matches) {
+    addEventListener("mousemove", (e) => {
+      mx = (e.clientX / innerWidth - 0.5) * -18;
+      my = (e.clientY / innerHeight - 0.5) * -12;
+      kick();
+    }, { passive: true });
+  }
+  addEventListener("scroll", () => { if (scrollY < 1000) kick(); }, { passive: true });
+})();
+
 /* ---------- Copiar el correo ---------- */
 ES["contact.copied"] = "Copiado ✓";
 document.querySelectorAll("[data-copy]").forEach((btn) => {

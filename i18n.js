@@ -103,5 +103,7 @@ window.I18N_EN = {
   "contact.copy": "Copy",
   "contact.copied": "Copied ✓",
   "contact.text": "For a job offer, a project or any comment about the site, email me.",
+  "fig.meta": "3 rows · 0.02 s",
+  "edu.now": "in progress",
   "footer": "Made in Madrid · updated Dec 2026",
 };

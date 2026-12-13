@@ -603,3 +603,30 @@ main, .nav__menu, footer { transition: opacity .18s ease, filter .18s ease; }
   .offline__list li:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
   .offline__list li:last-child:nth-child(odd) .ticon { grid-row: span 2; margin: 0; }
 }
+
+/* Consulta con aire de terminal */
+.query__sql::before { content: "❯ "; color: var(--accent); }
+.query__sql::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: .35em; vertical-align: -.18em; background: var(--accent); opacity: .7; }
+.motion .query__sql::after { animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.query__meta { margin-top: 8px; font-size: .72rem; color: var(--muted); text-align: right; }
+
+/* Formación */
+.edu li > span.mono:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.edu .ticon { width: 18px; height: 18px; color: var(--accent); }
+.motion .edu li.is-in .ticon * { stroke-dashoffset: 0; }
+.edu li { transition: background-color .2s; }
+.edu li:hover { background: var(--surface-2); }
+.pill { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 2px 8px; vertical-align: .15em;
+  font-size: .66rem; font-style: normal; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid currentColor; border-radius: 99px; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.motion .pill::before { animation: pulse 2s ease-in-out infinite; }
+
+/* Pie de página */
+.footer__inner { align-items: center; font-size: .78rem; }
+.footer__logo { color: var(--text); text-decoration: none; }
+.footer__logo:hover { color: var(--accent); }
+.footer__links { display: flex; gap: 18px; }
+@media (max-width: 700px) { .footer__inner { flex-direction: column; align-items: flex-start; gap: 10px; } }
+@media print { .footer__links { display: none; } .query__sql::after { display: none; } }

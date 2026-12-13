@@ -93,6 +93,8 @@ window.I18N_EN = {
 
   "contact.label": "Contact",
   "contact.line": "Let's talk. <em>Email me.</em>",
+  "contact.copy": "Copy",
+  "contact.copied": "Copied ✓",
   "contact.text": "For a job offer, a project or any comment about the site, email me.",
   "footer": "Made in Madrid · updated Dec 2026",
 };

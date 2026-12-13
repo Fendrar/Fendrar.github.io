@@ -218,6 +218,30 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
 
+/* ---------- Copiar el correo ---------- */
+ES["contact.copied"] = "Copiado ✓";
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  const ok = btn.parentElement.querySelector(".copy__ok");
+  let t;
+  btn.addEventListener("click", async () => {
+    let done = false;
+    try { await navigator.clipboard.writeText(btn.dataset.copy); done = true; } catch {
+      // Plan B para navegadores sin permiso de portapapeles
+      const ta = Object.assign(document.createElement("textarea"), { value: btn.dataset.copy });
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { done = document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    if (!done) return;
+    const dict = root.lang === "en" ? window.I18N_EN : ES;
+    ok.textContent = dict["contact.copied"];
+    ok.classList.add("is-on");
+    clearTimeout(t);
+    t = setTimeout(() => ok.classList.remove("is-on"), 1800);
+  });
+});
+
 /* ---------- Movimiento ---------- */
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!calmo && "IntersectionObserver" in window) {

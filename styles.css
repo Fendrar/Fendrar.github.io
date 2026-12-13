@@ -433,3 +433,13 @@ abbr { text-decoration: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 #theme-toggle svg { transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
 #theme-toggle.is-flipped svg { transform: rotate(180deg); }
+
+/* Copiar correo */
+.contact__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copy { font-size: .8rem; color: var(--text-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 10px 14px; cursor: pointer; transition: border-color .2s, color .2s, transform .15s; }
+.copy:hover { border-color: var(--accent); color: var(--text); }
+.copy:active { transform: scale(.96); }
+.copy__ok { font-size: .8rem; color: var(--accent); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
+.copy__ok.is-on { opacity: 1; transform: none; }
+@media print { .copy, .copy__ok { display: none !important; } }

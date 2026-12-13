@@ -28,10 +28,19 @@ langBtn.addEventListener("click", () => setLang(root.lang === "en" ? "es" : "en"
 
 /* ---------- Tema ---------- */
 const themeBtn = document.getElementById("theme-toggle");
+// El tema nuevo se abre en círculo desde el botón (si el navegador lo permite)
 themeBtn.addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  localStorage.setItem("theme", next);
+  const apply = () => { root.dataset.theme = next; localStorage.setItem("theme", next); };
+  themeBtn.classList.toggle("is-flipped");
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+  const r = themeBtn.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(apply).ready.then(() => {
+    root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" });
+  });
 });
 // Si el usuario no eligió, seguir al sistema
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {

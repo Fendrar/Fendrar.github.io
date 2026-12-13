@@ -509,3 +509,12 @@ abbr { text-decoration: none; }
 /* Selección de texto y barra de scroll con los colores del tema */
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text); }
 html { scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; scrollbar-width: thin; }
+
+/* Secciones numeradas, como columnas de una tabla */
+main { counter-reset: sec; }
+.block__title, .contact__label { counter-increment: sec; }
+.block__title::before {
+  content: counter(sec, decimal-leading-zero) " /"; display: block; margin-bottom: 10px;
+  font: 500 .72rem var(--mono); letter-spacing: .08em; color: var(--accent);
+}
+.contact__label::before { content: counter(sec, decimal-leading-zero) " / "; color: var(--accent); }

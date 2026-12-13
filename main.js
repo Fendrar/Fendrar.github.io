@@ -263,6 +263,34 @@ links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.obser
   });
 })();
 
+/* ---------- Easter egg: lluvia de meteoritos ----------
+   Escribe "space" (o "espacio") en cualquier parte de la página. */
+(function meteors() {
+  const words = ["space", "espacio"];
+  let typed = "";
+  addEventListener("keydown", (e) => {
+    if (e.target.closest?.("input, textarea") || !e.key || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-10);
+    if (words.some((w) => typed.endsWith(w))) { typed = ""; shower(); }
+  });
+  function shower() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 28; i++) {
+      const m = document.createElement("i");
+      m.className = "meteor";
+      m.style.left = Math.random() * 120 - 10 + "vw";
+      m.style.top = Math.random() * -40 - 10 + "vh";
+      m.style.setProperty("--len", 60 + Math.random() * 90 + "px");
+      m.style.animationDuration = 0.9 + Math.random() * 1.1 + "s";
+      m.style.animationDelay = Math.random() * 1.8 + "s";
+      m.addEventListener("animationend", () => m.remove());
+      document.body.appendChild(m);
+    }
+  }
+  console.log("%c🚀 comtex.dev", "font: 600 14px monospace; color: #ff8a5c",
+    '\nHola, curioso. Escribe "space" en la página para ver algo.');
+})();
+
 /* ---------- Copiar el correo ---------- */
 ES["contact.copied"] = "Copiado ✓";
 document.querySelectorAll("[data-copy]").forEach((btn) => {

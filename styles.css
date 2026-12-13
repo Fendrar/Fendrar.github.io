@@ -518,3 +518,12 @@ main { counter-reset: sec; }
   font: 500 .72rem var(--mono); letter-spacing: .08em; color: var(--accent);
 }
 .contact__label::before { content: counter(sec, decimal-leading-zero) " / "; color: var(--accent); }
+
+/* Meteoritos del easter egg */
+.meteor { position: fixed; z-index: 70; width: var(--len); height: 2px; pointer-events: none; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent); transform: rotate(-61deg); transform-origin: 0 50%;
+  animation: meteor 1.4s linear both; }
+.meteor::before { content: ""; position: absolute; left: -2px; top: -2px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+@keyframes meteor { from { translate: 0 0; opacity: 0; } 10% { opacity: 1; } to { translate: -60vh 110vh; opacity: 0; } }
+@media print { .meteor { display: none; } }

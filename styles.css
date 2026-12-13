@@ -37,7 +37,7 @@
   --mark: rgba(255, 138, 92, .18);
   --ok: #6fd39a;
   --warn: #f5c26b;
-  --cell: #1f252e;
+  --cell: #262d38;
   --dot: rgba(255, 255, 255, .04);
   --star: #f4efe4;
   color-scheme: dark;
@@ -173,7 +173,7 @@ abbr { text-decoration: none; }
 .orbit .yr { font: 500 13px var(--mono); fill: var(--text); }
 .orbit .pl { font: 12px var(--sans); fill: var(--muted); }
 .orbit .nowlbl { font: 500 12px var(--mono); fill: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-@media (max-width: 640px) { .orbit .pl:not(.nowlbl) { display: none; } .orbit .yr { font-size: 20px; } .orbit .nowlbl { font-size: 18px; } }
+.orbit svg.is-narrow .pl:not(.nowlbl) { display: none; }
 .kicker { color: var(--muted); font-size: .78rem; margin-bottom: 18px; }
 .kicker::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .kicker time { color: var(--text-2); }
@@ -374,3 +374,9 @@ abbr { text-decoration: none; }
 @keyframes flame { to { transform: scaleY(1.35); } }
 .orbit .launch { cursor: pointer; pointer-events: all; }
 .orbit .launch:hover + .stop.now, .orbit .launch:focus-visible + .stop.now { r: 7; }
+
+/* Pantallas muy estrechas: tarjetas con menos relleno */
+@media (max-width: 420px) {
+  .feature { padding: 22px 18px; }
+  .other { padding: 20px 18px; }
+}

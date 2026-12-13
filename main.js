@@ -106,52 +106,65 @@ setInterval(() => {
   fly(-40, innerHeight * 0.55, innerWidth + 40, innerHeight * 0.1, 5200);
 }, 20000);
 
-(function trajectory() {
+/* Trayectoria: el lienzo usa los píxeles reales del ancho disponible,
+   así los textos miden lo mismo en móvil, tablet y escritorio. */
+const STOPS = [
+  { f: 0.07, y: 150, year: "2020", key: "traj.1", es: "Inicio de Ingeniería de Software · ESPOCH" },
+  { f: 0.30, y: 122, year: "2024", key: "traj.2", es: "Prácticas de datos · UPROCACH" },
+  { f: 0.53, y: 96,  year: "2025", key: "traj.3", es: "Aliware · Quito" },
+  { f: 0.76, y: 70,  year: "2026", key: "traj.4", es: "Madrid · UCM" },
+  { f: 0.93, y: 40,  year: "",     key: "traj.5", es: "hoy", now: true },
+];
+STOPS.forEach((s) => { ES[s.key] = s.es; });
+let trajW = 0;
+function trajectory() {
   const svg = document.getElementById("trajectory");
   if (!svg) return;
-  // En móvil el lienzo es más estrecho para que los textos no queden diminutos
-  const narrow = window.matchMedia("(max-width: 640px)").matches;
-  const W = narrow ? 560 : 1000, H = narrow ? 230 : 200;
-  const sx = narrow ? 0.5 : 1, oy = narrow ? 20 : 0;
+  const W = Math.max(280, Math.round(svg.parentElement.clientWidth));
+  if (W === trajW) return;
+  trajW = W;
+  const narrow = W < 600, H = 190;
+  svg.replaceChildren();
+  svg.classList.toggle("is-narrow", narrow);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  starField(svg, W, H, narrow ? 40 : 60);
-  // Etapas: año, lugar (traducible) y posición
-  const stops = [
-    { x: 70,  y: 150, year: "2020", key: "traj.1", es: "Inicio de Ingeniería de Software · ESPOCH" },
-    { x: 300, y: 122, year: "2024", key: "traj.2", es: "Prácticas de datos · UPROCACH" },
-    { x: 530, y: 96,  year: "2025", key: "traj.3", es: "Aliware · Quito" },
-    { x: 760, y: 70,  year: "2026", key: "traj.4", es: "Madrid · UCM" },
-    { x: 930, y: 40,  year: "",     key: "traj.5", es: "hoy", now: true },
-  ];
-  stops.forEach((s) => { s.x = Math.round(s.x * sx + (narrow ? 10 : 0)); s.y += oy; });
-  const path = stops.map((s, i) => (i ? "L" : "M") + s.x + " " + s.y).join(" ");
-  svgAdd(svg, "path", { class: "route", d: path });
-  stops.forEach((s) => {
+  seed = 11;
+  starField(svg, W, H, Math.round(W / 16));
+  const dict = root.lang === "en" ? window.I18N_EN : ES;
+  const pts = STOPS.map((s) => ({ ...s, x: Math.round(s.f * W), y: s.y + (narrow ? 10 : 0) }));
+  svgAdd(svg, "path", { class: "route", d: pts.map((s, i) => (i ? "L" : "M") + s.x + " " + s.y).join(" ") });
+  pts.forEach((s, i) => {
     if (s.now) {
       svgAdd(svg, "circle", { class: "ring", cx: s.x, cy: s.y, r: 16 });
       const moon = svgAdd(svg, "circle", { class: "moon", r: 2.6, cx: 0, cy: 0 });
-      const anim = svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
+      // la luna da vueltas alrededor de "hoy"
+      svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
         path: `M ${s.x + 16} ${s.y} a 16 16 0 1 1 -32 0 a 16 16 0 1 1 32 0` });
-      anim; // la luna da vueltas alrededor de "hoy"
-    }
-    if (s.now) {
       const hit = svgAdd(svg, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": "🚀" });
       const go = () => launchRocket(hit);
       hit.addEventListener("click", go);
       hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     }
     svgAdd(svg, "circle", { class: s.now ? "stop now" : "stop", cx: s.x, cy: s.y, r: s.now ? 5 : 4 });
-    if (s.year) svgAdd(svg, "text", { class: "yr", x: s.x, y: s.y + 26, "text-anchor": "middle" }, s.year);
-    const t = svgAdd(svg, "text", { class: s.now ? "pl nowlbl" : "pl", x: s.now ? s.x + (narrow ? -26 : 26) : (s === stops[0] ? s.x - 12 : s.x), y: s.now ? s.y + 5 : s.y + 42, "text-anchor": s.now ? (narrow ? "end" : "start") : (s === stops[0] ? "start" : "middle") }, s.es);
+    if (s.year) svgAdd(svg, "text", { class: "yr", x: s.x, y: s.y + 24, "text-anchor": "middle" }, s.year);
+    const first = i === 0;
+    const t = svgAdd(svg, "text", {
+      class: s.now ? "pl nowlbl" : "pl",
+      x: s.now ? s.x + (narrow ? -24 : 24) : (first ? s.x - 12 : s.x),
+      y: s.now ? s.y + 4 : s.y + 40,
+      "text-anchor": s.now ? (narrow ? "end" : "start") : (first ? "start" : "middle"),
+    }, dict[s.key] || s.es);
     t.setAttribute("data-i18n", s.key);
     nodes.push(t);
-    ES[s.key] = s.es;
   });
-})();
+}
+trajectory();
+let trajTimer;
+addEventListener("resize", () => { clearTimeout(trajTimer); trajTimer = setTimeout(trajectory, 150); });
 
 /* ---------- Calendario vacío del proyecto ---------- */
 const cal = document.getElementById("calendar");
-const weeks = innerWidth < 700 ? 22 : 52; // un año en escritorio
+// Semanas según el ancho: cuadros de ~12 px como mínimo; un año como máximo
+const weeks = Math.max(12, Math.min(52, Math.floor((cal.clientWidth + 3) / 15)));
 const todayIdx = (weeks - 1) * 7 + ((new Date().getDay() + 6) % 7); // lunes = 0
 const frag = document.createDocumentFragment();
 for (let i = 0; i < weeks * 7; i++) {

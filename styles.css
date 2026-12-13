@@ -63,6 +63,7 @@ b, strong { font-weight: 600; color: var(--text); }
 abbr { text-decoration: none; }
 ::selection { background: var(--accent); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.orbit .launch:focus-visible { outline: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 .mono { font-family: var(--mono); font-size: .82em; }

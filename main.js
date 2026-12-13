@@ -139,7 +139,7 @@ function trajectory() {
       // la luna da vueltas alrededor de "hoy"
       svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
         path: `M ${s.x + 16} ${s.y} a 16 16 0 1 1 -32 0 a 16 16 0 1 1 32 0` });
-      const hit = svgAdd(svg, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": "🚀" });
+      const hit = svgAdd(svg, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": root.lang === "en" ? "Launch a rocket" : "Lanzar un cohete" });
       const go = () => launchRocket(hit);
       hit.addEventListener("click", go);
       hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -156,6 +156,8 @@ function trajectory() {
     t.setAttribute("data-i18n", s.key);
     nodes.push(t);
   });
+  // Con "reducir movimiento" la luna se queda quieta
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) svg.pauseAnimations();
 }
 trajectory();
 let trajTimer;

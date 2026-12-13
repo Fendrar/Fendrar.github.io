@@ -401,3 +401,26 @@ abbr { text-decoration: none; }
 .more { margin-top: 20px; text-align: right; font-size: .82rem; }
 .more__link { color: var(--muted); text-decoration: none; border-bottom: 1px dashed var(--line); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .more__link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Impresión: la web como CV en papel ---------- */
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #111; --text-2: #333; --muted: #555;
+    --line: #ccc; --accent: #0f7b4f; --mark: transparent; --star: transparent;
+  }
+  @page { margin: 14mm; }
+  body { background: #fff !important; font-size: 10.5pt; }
+  .nav, .skip, .sky, .planet, .rocket, .orbit, .calendar, .actions, .more, footer, #theme-toggle { display: none !important; }
+  .motion .reveal, .motion .chips li, .motion .w, .motion .calendar__grid i, .motion .kicker, .motion .intro__grid { opacity: 1 !important; transform: none !important; }
+  .contact__mail { background: none !important; color: var(--text) !important; padding: 0 !important; font-weight: 600; }
+  .kicker .coords, #clock { display: none; }
+  .motion .ticon * { stroke-dashoffset: 0 !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  .block, .intro { padding-top: 10pt !important; padding-bottom: 0 !important; }
+  .display { font-size: 30pt !important; }
+  .display em { color: var(--accent); }
+  .role, .feature, .other, .tools > div, .edu li, .offline__list li, .query { break-inside: avoid; }
+  .feature, .other, .tools, .edu, .offline__list, .figures { border-color: #ccc; }
+  a { color: inherit; text-decoration: none; }
+  .contact a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; }
+}

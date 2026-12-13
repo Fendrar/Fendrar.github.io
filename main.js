@@ -179,7 +179,12 @@ cal.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
 
 /* ---------- Navegación ---------- */
 const nav = document.querySelector(".nav");
-const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 8);
+const bar = document.querySelector(".progress");
+const onScroll = () => {
+  nav.classList.toggle("is-scrolled", scrollY > 8);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+};
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 

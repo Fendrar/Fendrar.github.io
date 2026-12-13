@@ -10,6 +10,9 @@ window.I18N_EN = {
   "nav.contact": "Contact",
 
   "coords": "40.42° N · 3.70° W",
+  "cal.none": "no data",
+  "cal.today": "today · it starts here",
+  "cal.future": "still to play",
   "traj.title": "Trajectory",
   "traj.1": "Started Software Engineering · ESPOCH",
   "traj.2": "Data internship · UPROCACH",

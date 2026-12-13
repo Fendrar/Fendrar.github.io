@@ -183,10 +183,32 @@ const frag = document.createDocumentFragment();
 for (let i = 0; i < weeks * 7; i++) {
   const c = document.createElement("i");
   if (i === todayIdx) c.className = "today";
+  else if (i > todayIdx) c.className = "future";
+  c.dataset.off = i - todayIdx; // días respecto a hoy
   frag.appendChild(c);
 }
 cal.appendChild(frag);
 cal.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
+
+// Al pasar por un cuadro: su fecha y su estado
+const tip = document.createElement("span");
+tip.className = "cal-tip mono";
+cal.parentElement.appendChild(tip);
+ES["cal.none"] = "sin datos"; ES["cal.today"] = "hoy · aquí empieza"; ES["cal.future"] = "por jugar";
+cal.addEventListener("mouseover", (e) => {
+  const c = e.target.closest("i");
+  if (!c) return;
+  const dict = root.lang === "en" ? window.I18N_EN : ES;
+  const d = new Date(); d.setDate(d.getDate() + +c.dataset.off);
+  const date = d.toLocaleDateString(root.lang === "en" ? "en-GB" : "es-ES", { weekday: "short", day: "numeric", month: "short" });
+  const state = c.classList.contains("today") ? dict["cal.today"] : c.classList.contains("future") ? dict["cal.future"] : dict["cal.none"];
+  tip.textContent = `${date} · ${state}`;
+  const r = c.getBoundingClientRect(), p = cal.parentElement.getBoundingClientRect();
+  const x = Math.min(Math.max(r.left - p.left + r.width / 2, 70), p.width - 70);
+  tip.style.transform = `translate(${x}px, ${r.top - p.top - 8}px) translate(-50%, -100%)`;
+  tip.classList.add("is-on");
+});
+cal.addEventListener("mouseleave", () => tip.classList.remove("is-on"));
 
 /* ---------- Navegación ---------- */
 const nav = document.querySelector(".nav");

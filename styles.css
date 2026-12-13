@@ -527,3 +527,13 @@ main { counter-reset: sec; }
   background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 @keyframes meteor { from { translate: 0 0; opacity: 0; } 10% { opacity: 1; } to { translate: -60vh 110vh; opacity: 0; } }
 @media print { .meteor { display: none; } }
+
+/* Calendario: fecha al pasar el ratón */
+.calendar { position: relative; }
+.calendar__grid i.future { opacity: .45; }
+.calendar__grid i:hover { outline: 1px solid var(--accent); outline-offset: 1px; }
+.cal-tip { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; white-space: nowrap;
+  font-size: .72rem; padding: 5px 9px; border-radius: 4px; background: var(--text); color: var(--bg);
+  opacity: 0; transition: opacity .15s, transform .08s ease-out; }
+.cal-tip.is-on { opacity: 1; }
+@media print { .cal-tip { display: none; } }

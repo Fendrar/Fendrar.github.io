@@ -85,7 +85,7 @@ window.I18N_EN = {
   "edu.2": "Software Engineering",
   "edu.cert": "Certification",
 
-  "now.alt": "Fernando Novillo smiling",
+  "now.alt": "Portrait of Fernando Novillo",
   "gal.jam": "World Scout Jamboree, United States · 2019",
   "gal.jam.alt": "Ecuadorian flags in front of the World Scout Jamboree stage",
   "gal.luna": "Lunar eclipse, photographed by me · 2026",

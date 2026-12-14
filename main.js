@@ -432,14 +432,18 @@ setLang(root.lang, false);
   const old = card && card.querySelector(".ticon");
   if (!old) return;
   const COLORS = ["#f4f2ea", "#f2c230", "#d8402f", "#f07a26", "#2f6fd8", "#2aa860"]; // blanco, amarillo, rojo, naranja, azul, verde
+  // Botón con el icono de línea de siempre; el cubo 3D de colores está escondido detrás
   const cube = document.createElement("button");
   cube.type = "button";
-  cube.className = "ticon rubik";
+  cube.className = "rubik";
   const label = () => (root.lang === "en" ? "Scramble the cube" : "Mezclar el cubo");
   cube.setAttribute("aria-label", label());
   document.addEventListener("langchange", () => cube.setAttribute("aria-label", label()));
+  old.removeAttribute("aria-hidden");
+  old.setAttribute("aria-hidden", "true");
   const body = document.createElement("span");
   body.className = "rubik__c";
+  body.setAttribute("aria-hidden", "true");
   const stickers = [];
   COLORS.forEach((col, f) => {
     const face = document.createElement("span");
@@ -453,8 +457,8 @@ setLang(root.lang, false);
     }
     body.appendChild(face);
   });
-  cube.appendChild(body);
   old.replaceWith(cube);
+  cube.append(old, body);
   const time = document.createElement("small");
   time.className = "rubik__time mono";
   time.setAttribute("aria-live", "polite");
@@ -464,7 +468,7 @@ setLang(root.lang, false);
   cube.addEventListener("click", () => {
     if (busy) return;
     busy = true;
-    cube.classList.add("is-mixing");
+    cube.classList.add("is-open", "is-mixing");
     const t0 = performance.now();
     const tick = setInterval(() => {
       stickers.forEach((s) => { s.style.background = COLORS[(Math.random() * 6) | 0]; });
@@ -477,7 +481,8 @@ setLang(root.lang, false);
       cube.classList.remove("is-mixing");
       time.textContent = (total / 1000).toFixed(2) + " s ✓";
       time.classList.add("is-done");
-      setTimeout(() => { time.classList.remove("is-done"); busy = false; }, 2600);
+      // tras un momento el cubo vuelve a ser el icono de línea
+      setTimeout(() => { cube.classList.remove("is-open"); time.classList.remove("is-done"); time.textContent = ""; busy = false; }, 2600);
     }, total);
   });
 })();

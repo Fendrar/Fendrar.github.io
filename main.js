@@ -65,15 +65,6 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
   if (!localStorage.getItem("theme")) root.dataset.theme = e.matches ? "dark" : "light";
 });
 
-/* ---------- Hora de Madrid ---------- */
-const clock = document.getElementById("clock");
-function updateClock() {
-  clock.textContent = new Intl.DateTimeFormat(root.lang === "en" ? "en-GB" : "es-ES", {
-    hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid",
-  }).format(new Date());
-}
-setInterval(updateClock, 30_000);
-
 /* ---------- Cielo: estrellas del encabezado + constelación de trayectoria ---------- */
 const NS = "http://www.w3.org/2000/svg";
 const svgAdd = (svg, tag, attrs, text) => {

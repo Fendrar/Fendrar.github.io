@@ -423,7 +423,7 @@ abbr { text-decoration: none; }
   .nav, .skip, .sky, .planet, .rocket, .orbit, .calendar, .actions, .more, footer, #theme-toggle { display: none !important; }
   .motion .reveal, .motion .chips li, .motion .w, .motion .calendar__grid i, .motion .kicker, .motion .intro__grid { opacity: 1 !important; transform: none !important; }
   .contact__mail { background: none !important; color: var(--text) !important; padding: 0 !important; font-weight: 600; }
-  .kicker .coords, #clock { display: none; }
+  .kicker .coords { display: none; }
   .motion .ticon * { stroke-dashoffset: 0 !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
   .block, .intro { padding-top: 10pt !important; padding-bottom: 0 !important; }

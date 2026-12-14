@@ -481,3 +481,57 @@ setLang(root.lang, false);
     }, total);
   });
 })();
+
+/* ---------- Visor de fotos ----------
+   Cualquier enlace dentro de .gallery abre su foto grande; flechas, Escape y deslizar con el dedo. */
+(() => {
+  let box, img, cap, count, list = [], idx = 0;
+  const t = (es, en) => (root.lang === "en" ? en : es);
+  function build() {
+    box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.innerHTML = `<span class="lb-count"></span><figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lb-prev">←</button><button type="button" class="lb-next">→</button><button type="button" class="lb-close">✕</button>`;
+    document.body.appendChild(box);
+    img = box.querySelector("img"); cap = box.querySelector("figcaption"); count = box.querySelector(".lb-count");
+    box.querySelector(".lb-prev").onclick = () => show(idx - 1);
+    box.querySelector(".lb-next").onclick = () => show(idx + 1);
+    box.querySelector(".lb-close").onclick = () => box.close();
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "ArrowRight") show(idx + 1);
+    });
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    const a = list[idx], small = a.querySelector("img");
+    img.src = a.href;
+    img.alt = small ? small.alt : "";
+    const fc = a.closest("figure")?.querySelector("figcaption");
+    cap.textContent = fc ? fc.textContent : "";
+    count.textContent = `${idx + 1} / ${list.length}`;
+    const many = list.length > 1;
+    box.querySelector(".lb-prev").hidden = box.querySelector(".lb-next").hidden = !many;
+    box.querySelector(".lb-prev").setAttribute("aria-label", t("Foto anterior", "Previous photo"));
+    box.querySelector(".lb-next").setAttribute("aria-label", t("Foto siguiente", "Next photo"));
+    box.querySelector(".lb-close").setAttribute("aria-label", t("Cerrar", "Close"));
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".gallery a");
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    if (!box) build();
+    list = [...a.closest(".gallery").querySelectorAll("a")];
+    show(list.indexOf(a));
+    box.showModal();
+  });
+})();

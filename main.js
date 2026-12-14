@@ -7,6 +7,8 @@ const ES = {
   "meta.desc": document.querySelector('meta[name="description"]').content,
 };
 nodes.forEach((n) => { ES[n.dataset.i18n] = n.innerHTML; });
+const alts = [...document.querySelectorAll("[data-i18n-alt]")];
+alts.forEach((n) => { ES[n.dataset.i18nAlt] = n.alt; });
 
 const langBtn = document.getElementById("lang-toggle");
 
@@ -15,6 +17,10 @@ function setLang(lang, save) {
   nodes.forEach((n) => {
     const v = dict[n.dataset.i18n];
     if (v != null) n.innerHTML = v;
+  });
+  alts.forEach((n) => {
+    const v = dict[n.dataset.i18nAlt];
+    if (v != null) n.alt = v;
   });
   document.title = dict["meta.title"];
   document.querySelector('meta[name="description"]').content = dict["meta.desc"];

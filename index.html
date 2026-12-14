@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=bf3b630d" />
+  <link rel="stylesheet" href="styles.css?v=7ee218ce" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -129,6 +129,7 @@
         </div>
 
         <aside class="now" aria-labelledby="now-title">
+          <picture><source srcset="img/retrato.webp" type="image/webp"><img class="portrait" src="img/retrato.jpg" alt="Fernando Novillo sonriendo" data-i18n-alt="now.alt" width="240" height="240"></picture>
           <h2 id="now-title" class="label mono" data-i18n="now.title">Ahora mismo</h2>
           <ul>
             <li data-i18n="now.1">Cursando el máster en Ciencia de Datos, Big Data e IA en la <abbr title="Universidad Complutense de Madrid">UCM</abbr>.</li>
@@ -287,7 +288,14 @@
             <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M4.5 15.5c-2.3 2-2.6 3.4-2 4 1.2 1.2 7-2 12-7s8.2-10.8 7-12c-.6-.6-2-.3-4 2"/></svg><b data-i18n="off.4">Espacio</b><span data-i18n="off.4d">Me apasiona todo lo que tenga que ver con el espacio.</span></li>
             <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><b data-i18n="off.5">Cubos de Rubik</b><span data-i18n="off.5d">Los armo por diversión.</span></li>
           </ul>
-          <!-- Aquí irá una fila de fotos: <div class="photos"><img …></div> -->
+          <div class="gallery">
+            <figure class="shot is-wide"><a href="img/scout-jamboree-1600.webp"><picture><source srcset="img/scout-jamboree-800.webp" type="image/webp"><img src="img/scout-jamboree-800.jpg" alt="Banderas de Ecuador frente al escenario del Jamboree Scout Mundial" data-i18n-alt="gal.jam.alt" width="800" height="600" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.jam">Jamboree Scout Mundial, Estados Unidos · 2019</figcaption></figure>
+            <figure class="shot is-tall"><a href="img/luna-eclipse-1600.webp"><picture><source srcset="img/luna-eclipse-800.webp" type="image/webp"><img src="img/luna-eclipse-800.jpg" alt="La luna rojiza durante un eclipse" data-i18n-alt="gal.luna.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.luna">Eclipse de luna, fotografiado por mí · 2026</figcaption></figure>
+            <figure class="shot is-tall"><a href="img/montana-punay-1600.webp"><picture><source srcset="img/montana-punay-800.webp" type="image/webp"><img src="img/montana-punay-800.jpg" alt="Letrero del Templo Andino Puñay entre la niebla" data-i18n-alt="gal.punay.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.punay">Subiendo al Puñay, Chimborazo · 2026</figcaption></figure>
+            <figure class="shot is-tall"><a href="img/montana-tarde-1600.webp"><picture><source srcset="img/montana-tarde-800.webp" type="image/webp"><img src="img/montana-tarde-800.jpg" alt="Fernando en la montaña al atardecer" data-i18n-alt="gal.tarde.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.tarde">Arriba, con la tarde cayendo · 2026</figcaption></figure>
+            <figure class="shot is-tall"><a href="img/scout-panoleta-1600.webp"><picture><source srcset="img/scout-panoleta-800.webp" type="image/webp"><img src="img/scout-panoleta-800.jpg" alt="Fernando con la pañoleta scout, sentado en un helicóptero" data-i18n-alt="gal.panoleta.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.panoleta">Con la pañoleta puesta · 2025</figcaption></figure>
+            <figure class="shot is-wide is-low"><a href="img/rubik-1600.webp"><picture><source srcset="img/rubik-800.webp" type="image/webp"><img src="img/rubik-800.jpg" alt="Cubos de Rubik de varios tamaños sobre una cómoda" data-i18n-alt="gal.rubik.alt" width="800" height="1065" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.rubik">Parte de la colección de cubos · 2021</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
@@ -335,7 +343,7 @@
   <div class="rocket" id="rocket" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none">
     <svg viewBox="0 0 26 44" width="26" height="44"><path class="flame" d="M9 34 Q13 46 17 34 Z" fill="#ffb347"/><path d="M13 1 C21 8 21 22 18 34 H8 C5 22 5 8 13 1 Z" fill="var(--text)"/><circle cx="13" cy="15" r="3.4" fill="var(--accent)"/><path d="M8 25 L2 34 L8 33 Z M18 25 L24 34 L18 33 Z" fill="var(--accent)"/></svg>
   </div>
-  <script src="i18n.js?v=8ef63f44"></script>
-  <script src="main.js?v=dc2ff5f3"></script>
+  <script src="i18n.js?v=d39c5729"></script>
+  <script src="main.js?v=15442883"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ window.I18N_EN = {
   "now.title": "Right now",
   "now.1": "Doing a master's in Data Science, Big Data and AI at <abbr title=\"Complutense University of Madrid\">UCM</abbr>.",
   "now.2": "Building a pipeline with LinkedIn's daily games.",
-  "now.3": "Looking for a Data Engineering or Data Science job, up to 30&nbsp;h a week.",
+  "now.3": "Looking for a Data Engineering or Data Science job.",
 
   "fig.cols": "metric, where, result",
   "fig.from": "my_work",

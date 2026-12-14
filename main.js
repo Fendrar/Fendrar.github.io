@@ -25,6 +25,7 @@ function setLang(lang, save) {
   if (tt) tt.setAttribute("aria-label", lang === "en" ? "Back to top" : "Volver arriba");
   if (save) localStorage.setItem("lang", lang);
   updateClock();
+  document.dispatchEvent(new Event("langchange"));
 }
 // Cambio de idioma con un fundido corto: el texto se apaga, cambia y vuelve
 langBtn.addEventListener("click", () => {
@@ -126,55 +127,88 @@ setInterval(() => {
   fly(-40, innerHeight * 0.55, innerWidth + 40, innerHeight * 0.1, 5200);
 }, 20000);
 
-/* Trayectoria: el lienzo usa los píxeles reales del ancho disponible,
-   así los textos miden lo mismo en móvil, tablet y escritorio. */
+/* Trayectoria: el lienzo usa los píxeles reales del ancho disponible.
+   En pantallas anchas es una curva que sube hacia "hoy"; en móvil, una línea vertical. */
 const STOPS = [
-  { f: 0.07, y: 150, year: "2020", key: "traj.1", es: "Inicio de Ingeniería de Software · ESPOCH" },
-  { f: 0.30, y: 122, year: "2024", key: "traj.2", es: "Prácticas de datos · UPROCACH" },
-  { f: 0.53, y: 96,  year: "2025", key: "traj.3", es: "Aliware · Quito" },
-  { f: 0.76, y: 70,  year: "2026", key: "traj.4", es: "Madrid · UCM" },
-  { f: 0.93, y: 40,  year: "",     key: "traj.5", es: "hoy", now: true },
+  { year: "2020", key: "traj.1", es: "Ingeniería de Software · ESPOCH" },
+  { year: "2024", key: "traj.2", es: "Prácticas de datos · UPROCACH" },
+  { year: "2025", key: "traj.3", es: "Aliware · Quito" },
+  { year: "2026", key: "traj.4", es: "Máster en la UCM · Madrid" },
+  { year: "", key: "traj.5", es: "hoy", now: true },
 ];
 STOPS.forEach((s) => { ES[s.key] = s.es; });
 let trajW = 0;
-function trajectory() {
+
+// Curva suave que pasa por todos los puntos (Catmull-Rom convertida a Bézier)
+function smooth(p) {
+  let d = `M${p[0].x} ${p[0].y}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    const c1x = b.x + (c.x - a.x) / 6, c1y = b.y + (c.y - a.y) / 6;
+    const c2x = c.x - (e.x - b.x) / 6, c2y = c.y - (e.y - b.y) / 6;
+    d += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${c.x} ${c.y}`;
+  }
+  return d;
+}
+
+function trajectory(force) {
   const svg = document.getElementById("trajectory");
   if (!svg) return;
-  const W = Math.max(280, Math.round(svg.parentElement.clientWidth));
-  if (W === trajW) return;
+  const W = Math.max(260, Math.round(svg.parentElement.clientWidth));
+  if (W === trajW && !force) return;
   trajW = W;
-  const narrow = W < 600, H = 190;
+  const narrow = W < 820;
+  const n = STOPS.length, H = narrow ? 34 + (n - 1) * 74 + 30 : 262;
   svg.replaceChildren();
   svg.classList.toggle("is-narrow", narrow);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", H);
   seed = 11;
-  starField(svg, W, H, Math.round(W / 16));
+  starField(svg, W, H, Math.round((W * H) / 3600), false);
   const dict = root.lang === "en" ? window.I18N_EN : ES;
-  const pts = STOPS.map((s) => ({ ...s, x: Math.round(s.f * W), y: s.y + (narrow ? 10 : 0) }));
-  svgAdd(svg, "path", { class: "route", d: pts.map((s, i) => (i ? "L" : "M") + s.x + " " + s.y).join(" ") });
+
+  // Posiciones: en ancho la curva sube de izquierda a derecha; en móvil baja ondulando
+  const pts = STOPS.map((s, i) => narrow
+    ? { ...s, x: 26 + (i % 2) * 14, y: 24 + i * 74 }
+    : { ...s, x: Math.round(W * (0.06 + i * 0.215)), y: Math.round(196 - 160 * Math.pow(i / (n - 1), 1.8)) });
+
+  const defs = svgAdd(svg, "defs", {});
+  const g = svgAdd(defs, "linearGradient", { id: "routeFade", x1: "0", y1: "0", x2: narrow ? "0" : "1", y2: narrow ? "1" : "0" });
+  svgAdd(g, "stop", { offset: "0", "stop-color": "currentColor", "stop-opacity": ".25" });
+  svgAdd(g, "stop", { offset: "1", "stop-color": "currentColor", "stop-opacity": "1" });
+  const d = smooth(pts);
+  svgAdd(svg, "path", { class: "route-glow", d });
+  svgAdd(svg, "path", { class: "route", d, stroke: "url(#routeFade)" });
+
   pts.forEach((s, i) => {
+    const grp = svgAdd(svg, "g", { class: "pt" });
+    grp.style.setProperty("--dl", (0.25 + i * 0.22).toFixed(2) + "s");
     if (s.now) {
-      svgAdd(svg, "circle", { class: "ring", cx: s.x, cy: s.y, r: 16 });
-      const moon = svgAdd(svg, "circle", { class: "moon", r: 2.6, cx: 0, cy: 0 });
+      svgAdd(grp, "circle", { class: "ring", cx: s.x, cy: s.y, r: 16 });
+      const moon = svgAdd(grp, "circle", { class: "moon", r: 2.6, cx: 0, cy: 0 });
       // la luna da vueltas alrededor de "hoy"
       svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
         path: `M ${s.x + 16} ${s.y} a 16 16 0 1 1 -32 0 a 16 16 0 1 1 32 0` });
-      const hit = svgAdd(svg, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": root.lang === "en" ? "Launch a rocket" : "Lanzar un cohete" });
+      const hit = svgAdd(grp, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": root.lang === "en" ? "Launch a rocket" : "Lanzar un cohete" });
       const go = () => launchRocket(hit);
       hit.addEventListener("click", go);
       hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     }
-    svgAdd(svg, "circle", { class: s.now ? "stop now" : "stop", cx: s.x, cy: s.y, r: s.now ? 5 : 4 });
-    if (s.year) svgAdd(svg, "text", { class: "yr", x: s.x, y: s.y + 24, "text-anchor": "middle" }, s.year);
-    const first = i === 0;
-    const t = svgAdd(svg, "text", {
-      class: s.now ? "pl nowlbl" : "pl",
-      x: s.now ? s.x + (narrow ? -24 : 24) : (first ? s.x - 12 : s.x),
-      y: s.now ? s.y + 4 : s.y + 40,
-      "text-anchor": s.now ? (narrow ? "end" : "start") : (first ? "start" : "middle"),
-    }, dict[s.key] || s.es);
-    t.setAttribute("data-i18n", s.key);
-    nodes.push(t);
+    svgAdd(grp, "circle", { class: s.now ? "stop now" : "stop", cx: s.x, cy: s.y, r: s.now ? 5 : 4.5 });
+
+    const [title, place] = (dict[s.key] || s.es).split(" · ");
+    if (s.now) {
+      // En móvil va a la derecha, como las demás etiquetas; en ancho, encima del punto
+      svgAdd(grp, "text", narrow ? { class: "nowlbl", x: 74, y: s.y + 4 } : { class: "nowlbl", x: s.x, y: s.y - 28, "text-anchor": "middle" }, title);
+      return;
+    }
+    // Año, qué y dónde: a la derecha en móvil, debajo del punto en ancho
+    const lx = narrow ? 74 : s.x, anchor = narrow ? "start" : (i === 0 ? "start" : "middle");
+    const ax = narrow ? lx : (i === 0 ? s.x - 8 : s.x);
+    const y0 = narrow ? s.y - 8 : s.y + 28;
+    svgAdd(grp, "text", { class: "yr", x: ax, y: y0, "text-anchor": anchor }, s.year);
+    svgAdd(grp, "text", { class: "pl", x: ax, y: y0 + 18, "text-anchor": anchor }, title);
+    if (place) svgAdd(grp, "text", { class: "pp", x: ax, y: y0 + 34, "text-anchor": anchor }, place);
   });
   // Con "reducir movimiento" la luna se queda quieta
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) svg.pauseAnimations();
@@ -182,6 +216,7 @@ function trajectory() {
 trajectory();
 let trajTimer;
 addEventListener("resize", () => { clearTimeout(trajTimer); trajTimer = setTimeout(trajectory, 150); });
+document.addEventListener("langchange", () => trajectory(true));
 
 /* ---------- Calendario vacío del proyecto ---------- */
 const cal = document.getElementById("calendar");
@@ -352,7 +387,7 @@ if (!calmo && "IntersectionObserver" in window) {
   root.classList.add("motion");
 
   // Bloques que aparecen al hacer scroll (con un pequeño escalonado por grupo)
-  const groups = [".block__title", ".role", ".feature", ".other", ".tools > div", ".edu li",
+  const groups = [".orbit", ".block__title", ".role", ".feature", ".other", ".tools > div", ".edu li",
     ".offline__lede", ".offline__list li", ".contact .wrap > *", ".query"];
   groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
     el.classList.add("reveal");

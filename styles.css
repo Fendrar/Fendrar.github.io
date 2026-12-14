@@ -167,19 +167,28 @@ abbr { text-decoration: none; }
 
 /* Constelación de trayectoria */
 .orbit { margin-top: 48px; }
-.orbit .label { margin-bottom: 4px; }
-.orbit svg { display: block; width: 100%; height: auto; overflow: visible; }
-.orbit .route { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 6; opacity: .8; }
+.orbit .label { margin-bottom: 10px; }
+.orbit svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--accent); }
+.orbit .route { fill: none; stroke-width: 1.6; stroke-dasharray: 4 6; stroke-linecap: round; }
+.orbit .route-glow { fill: none; stroke: var(--accent); stroke-width: 10; opacity: .06; stroke-linecap: round; }
 .motion .orbit .route { animation: march 1.6s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -20; } }
-.orbit .stop { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.orbit .stop { fill: var(--bg); stroke: var(--accent); stroke-width: 2; transition: r .2s; }
 .orbit .stop.now { fill: var(--accent); }
 .orbit .ring { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .35; }
 .orbit .moon { fill: var(--accent); }
-.orbit .yr { font: 500 13px var(--mono); fill: var(--text); }
-.orbit .pl { font: 12px var(--sans); fill: var(--muted); }
-.orbit .nowlbl { font: 500 12px var(--mono); fill: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-.orbit svg.is-narrow .pl:not(.nowlbl) { display: none; }
+.orbit .yr { font: 600 13px var(--mono); fill: var(--text); letter-spacing: .02em; }
+.orbit .pl { font: 13px var(--sans); fill: var(--text-2); }
+.orbit .pp { font: 11px var(--mono); fill: var(--muted); letter-spacing: .02em; }
+.orbit .nowlbl { font: 600 12px var(--mono); fill: var(--accent); text-transform: uppercase; letter-spacing: .1em; }
+.orbit .pt:hover .stop:not(.now) { r: 6.5; }
+/* Entrada: la ruta se descubre de izquierda a derecha (de arriba abajo en móvil) y los puntos aparecen en orden */
+.motion .orbit.reveal svg { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(.5, .1, .2, 1) .15s; }
+.motion .orbit.reveal svg.is-narrow { clip-path: inset(0 0 100% 0); }
+.motion .orbit.reveal.is-in svg { clip-path: inset(-40px -40px -40px -40px); }
+.motion .orbit .pt { opacity: 0; transform: translateY(6px); transition: opacity .5s ease var(--dl), transform .5s ease var(--dl); }
+.motion .orbit.is-in .pt { opacity: 1; transform: none; }
+@media (max-width: 640px) { .orbit .planet { display: none; } }
 .kicker { color: var(--muted); font-size: .78rem; margin-bottom: 18px; }
 .kicker::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .kicker time { color: var(--text-2); }
@@ -630,3 +639,5 @@ main, .nav__menu, footer { transition: opacity .18s ease, filter .18s ease; }
 .footer__links { display: flex; gap: 18px; }
 @media (max-width: 700px) { .footer__inner { flex-direction: column; align-items: flex-start; gap: 10px; } }
 @media print { .footer__links { display: none; } .query__sql::after { display: none; } }
+.orbit svg.is-narrow .route-glow { stroke-width: 4; opacity: .05; }
+@media (max-width: 860px) { .orbit .planet { display: none; } }

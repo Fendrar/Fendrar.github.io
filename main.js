@@ -30,7 +30,6 @@ function setLang(lang, save) {
   const tt = document.getElementById("totop");
   if (tt) tt.setAttribute("aria-label", lang === "en" ? "Back to top" : "Volver arriba");
   if (save) localStorage.setItem("lang", lang);
-  updateClock();
   document.dispatchEvent(new Event("langchange"));
 }
 // Cambio de idioma con un fundido corto: el texto se apaga, cambia y vuelve

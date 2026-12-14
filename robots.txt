@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fendrar.github.io/sitemap.xml
+Sitemap: https://novillo.dev/sitemap.xml

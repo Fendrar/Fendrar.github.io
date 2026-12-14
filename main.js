@@ -359,7 +359,7 @@ links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.obser
       document.body.appendChild(m);
     }
   }
-  console.log("%c🚀 comtex.dev", "font: 600 14px monospace; color: #ff8a5c",
+  console.log("%c🚀 novillo.dev", "font: 600 14px monospace; color: #ff8a5c",
     '\nHola, curioso. Escribe "space" en la página para ver algo.');
 })();
 

@@ -641,3 +641,27 @@ main, .nav__menu, footer { transition: opacity .18s ease, filter .18s ease; }
 @media print { .footer__links { display: none; } .query__sql::after { display: none; } }
 .orbit svg.is-narrow .route-glow { stroke-width: 4; opacity: .05; }
 @media (max-width: 860px) { .orbit .planet { display: none; } }
+
+/* Cubo de Rubik 3D (easter egg en "Fuera del trabajo") */
+.rubik { --s: 30px; width: var(--s); height: var(--s); margin: 2px 0 10px 2px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 220px; }
+.offline__list li .rubik { width: var(--s); height: var(--s); margin: 2px 0 12px 2px; }
+.rubik:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; }
+.rubik__c { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-28deg) rotateY(-38deg); }
+.motion .rubik__c { animation: rubik-spin 9s linear infinite; }
+.motion .rubik.is-mixing .rubik__c { animation-duration: .7s; }
+.rubik:hover .rubik__c { animation-duration: 3.5s; }
+@keyframes rubik-spin { from { transform: rotateX(-28deg) rotateY(0); } to { transform: rotateX(-28deg) rotateY(360deg); } }
+.rubik__f { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; padding: 1.5px;
+  background: #15171b; border-radius: 3px; backface-visibility: hidden; }
+.rubik__f i { border-radius: 1.5px; transition: background-color .08s; }
+.rubik__f.f0 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.rubik__f.f1 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.rubik__f.f2 { transform: translateZ(calc(var(--s) / 2)); }
+.rubik__f.f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.rubik__f.f4 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.rubik__f.f5 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.rubik__time { min-height: 1em; font-size: .7rem; color: var(--muted); transition: color .3s; }
+.rubik__time.is-done { color: var(--accent); }
+@media (max-width: 420px) {
+  .offline__list li:last-child:nth-child(odd) .rubik { grid-row: span 3; margin: 0 6px 0 4px; }
+}

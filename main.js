@@ -424,3 +424,60 @@ function countUp(el) {
 
 /* ---------- Arranque ---------- */
 setLang(root.lang, false);
+
+/* ---------- Easter egg: el cubo de Rubik de "Fuera del trabajo" ----------
+   El icono es un cubo 3D que gira. Al tocarlo se mezcla y se resuelve solo, con cronómetro. */
+(() => {
+  const card = document.querySelector(".offline__list li:nth-child(5)");
+  const old = card && card.querySelector(".ticon");
+  if (!old) return;
+  const COLORS = ["#f4f2ea", "#f2c230", "#d8402f", "#f07a26", "#2f6fd8", "#2aa860"]; // blanco, amarillo, rojo, naranja, azul, verde
+  const cube = document.createElement("button");
+  cube.type = "button";
+  cube.className = "ticon rubik";
+  const label = () => (root.lang === "en" ? "Scramble the cube" : "Mezclar el cubo");
+  cube.setAttribute("aria-label", label());
+  document.addEventListener("langchange", () => cube.setAttribute("aria-label", label()));
+  const body = document.createElement("span");
+  body.className = "rubik__c";
+  const stickers = [];
+  COLORS.forEach((col, f) => {
+    const face = document.createElement("span");
+    face.className = "rubik__f f" + f;
+    for (let k = 0; k < 9; k++) {
+      const s = document.createElement("i");
+      s.style.background = col;
+      s.dataset.c = col;
+      face.appendChild(s);
+      stickers.push(s);
+    }
+    body.appendChild(face);
+  });
+  cube.appendChild(body);
+  old.replaceWith(cube);
+  const time = document.createElement("small");
+  time.className = "rubik__time mono";
+  time.setAttribute("aria-live", "polite");
+  card.appendChild(time);
+
+  let busy = false;
+  cube.addEventListener("click", () => {
+    if (busy) return;
+    busy = true;
+    cube.classList.add("is-mixing");
+    const t0 = performance.now();
+    const tick = setInterval(() => {
+      stickers.forEach((s) => { s.style.background = COLORS[(Math.random() * 6) | 0]; });
+      time.textContent = ((performance.now() - t0) / 1000).toFixed(2) + " s";
+    }, 90);
+    const total = 1200 + Math.random() * 900;
+    setTimeout(() => {
+      clearInterval(tick);
+      stickers.forEach((s) => { s.style.background = s.dataset.c; });
+      cube.classList.remove("is-mixing");
+      time.textContent = (total / 1000).toFixed(2) + " s ✓";
+      time.classList.add("is-done");
+      setTimeout(() => { time.classList.remove("is-done"); busy = false; }, 2600);
+    }, total);
+  });
+})();

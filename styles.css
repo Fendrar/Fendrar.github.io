@@ -92,7 +92,6 @@ abbr { text-decoration: none; }
 }
 .nav__inner { display: flex; align-items: center; gap: 28px; height: 56px; font-family: var(--mono); }
 .logo { font-size: .8rem; font-weight: 500; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-.logo::after { content: ".dev"; color: var(--muted); }
 
 .nav__menu { display: flex; gap: 22px; margin-left: auto; }
 .nav__menu a { text-decoration: none; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); transition: color .15s; }

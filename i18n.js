@@ -20,13 +20,13 @@ window.I18N_EN = {
   "traj.4": "Master's at UCM · Madrid",
   "traj.5": "today",
   "intro.kicker": "Data engineer",
-  "intro.lede": "Hi, I'm Fernando, a data engineer. Most of my work has been building pipelines, data warehouses and cloud migrations; now I'm getting into machine learning and predictive models.",
+  "intro.lede": "Hi, I'm Fernando, a data engineer. Most of my work has been building pipelines, data warehouses and cloud migrations; now heading into machine learning and MLOps.",
   "intro.cta1": "See projects",
 
   "now.title": "Right now",
-  "now.1": "Doing a master's in Data Science, Big Data and AI at <abbr title=\"Complutense University of Madrid\">UCM</abbr>.",
+  "now.1": "Doing a Master's in Big Data, Data Science and AI at <abbr title=\"Complutense University of Madrid\">UCM</abbr>.",
   "now.2": "Building a pipeline with LinkedIn's daily games.",
-  "now.3": "Looking for a Data Engineering or Data Science job.",
+  "now.3": "Looking for a Data Engineering, Data Science or MLOps role.",
 
   "fig.cols": "metric, where, result",
   "fig.from": "my_work",
@@ -81,7 +81,7 @@ window.I18N_EN = {
   "tools.c4": "English B1",
 
   "edu.title": "Education",
-  "edu.1": "Master's in Data Science, Big Data and AI",
+  "edu.1": "Master's in Big Data, Data Science and AI",
   "edu.2": "Software Engineering",
   "edu.cert": "Certification",
 

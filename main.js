@@ -1,6 +1,5 @@
 const root = document.documentElement;
 
-/* ---------- Idioma ---------- */
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const ES = {
   "meta.title": document.title,
@@ -32,7 +31,6 @@ function setLang(lang, save) {
   if (save) localStorage.setItem("lang", lang);
   document.dispatchEvent(new Event("langchange"));
 }
-// Cambio de idioma con un fundido corto: el texto se apaga, cambia y vuelve
 langBtn.addEventListener("click", () => {
   const next = root.lang === "en" ? "es" : "en";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setLang(next, true);
@@ -43,9 +41,7 @@ langBtn.addEventListener("click", () => {
   }, 180);
 });
 
-/* ---------- Tema ---------- */
 const themeBtn = document.getElementById("theme-toggle");
-// El tema nuevo se abre en círculo desde el botón (si el navegador lo permite)
 themeBtn.addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   const apply = () => { root.dataset.theme = next; localStorage.setItem("theme", next); };
@@ -59,12 +55,10 @@ themeBtn.addEventListener("click", () => {
       { duration: 550, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" });
   });
 });
-// Si el usuario no eligió, seguir al sistema
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
   if (!localStorage.getItem("theme")) root.dataset.theme = e.matches ? "dark" : "light";
 });
 
-/* ---------- Cielo: estrellas del encabezado + constelación de trayectoria ---------- */
 const NS = "http://www.w3.org/2000/svg";
 const svgAdd = (svg, tag, attrs, text) => {
   const el = document.createElementNS(NS, tag);
@@ -73,7 +67,6 @@ const svgAdd = (svg, tag, attrs, text) => {
   svg.appendChild(el);
   return el;
 };
-// Azar con semilla fija: el mismo cielo para todos
 let seed = 7;
 const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
@@ -94,12 +87,9 @@ function starField(svg, W, H, n, allowBig = true) {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
   starField(svg, W, H, 120, false);
-  // Una estrella fugaz de vez en cuando
   svgAdd(svg, "line", { class: "shoot", x1: 980, y1: 40, x2: 1080, y2: 10 });
 })();
 
-/* ---------- Cohete: easter egg ----------
-   Sale del punto "hoy" al hacer clic. Y de vez en cuando cruza solo el cielo. */
 const rocket = document.getElementById("rocket");
 let flying = false;
 function fly(x1, y1, x2, y2, ms) {
@@ -117,14 +107,11 @@ function launchRocket(fromEl) {
   const x = r.left + r.width / 2, y = r.top + r.height / 2;
   fly(x, y, x + innerWidth * 0.35, -120, 2200);
 }
-// Pasada ocasional por el cielo del encabezado
 setInterval(() => {
   if (document.hidden || scrollY > 300 || Math.random() > 0.35) return;
   fly(-40, innerHeight * 0.55, innerWidth + 40, innerHeight * 0.1, 5200);
 }, 20000);
 
-/* Trayectoria: el lienzo usa los píxeles reales del ancho disponible.
-   En pantallas anchas es una curva que sube hacia "hoy"; en móvil, una línea vertical. */
 const STOPS = [
   { year: "2020", key: "traj.1", es: "Ingeniería de Software · ESPOCH" },
   { year: "2024", key: "traj.2", es: "Prácticas de datos · UPROCACH" },
@@ -135,7 +122,6 @@ const STOPS = [
 STOPS.forEach((s) => { ES[s.key] = s.es; });
 let trajW = 0;
 
-// Curva suave que pasa por todos los puntos (Catmull-Rom convertida a Bézier)
 function smooth(p) {
   let d = `M${p[0].x} ${p[0].y}`;
   for (let i = 0; i < p.length - 1; i++) {
@@ -163,7 +149,6 @@ function trajectory(force) {
   starField(svg, W, H, Math.round((W * H) / 3600), false);
   const dict = root.lang === "en" ? window.I18N_EN : ES;
 
-  // Posiciones: en ancho la curva sube de izquierda a derecha; en móvil baja ondulando
   const pts = STOPS.map((s, i) => narrow
     ? { ...s, x: 26 + (i % 2) * 14, y: 24 + i * 74 }
     : { ...s, x: Math.round(W * (0.06 + i * 0.215)), y: Math.round(196 - 160 * Math.pow(i / (n - 1), 1.8)) });
@@ -182,7 +167,6 @@ function trajectory(force) {
     if (s.now) {
       svgAdd(grp, "circle", { class: "ring", cx: s.x, cy: s.y, r: 16 });
       const moon = svgAdd(grp, "circle", { class: "moon", r: 2.6, cx: 0, cy: 0 });
-      // la luna da vueltas alrededor de "hoy"
       svgAdd(moon, "animateMotion", { dur: "6s", repeatCount: "indefinite",
         path: `M ${s.x + 16} ${s.y} a 16 16 0 1 1 -32 0 a 16 16 0 1 1 32 0` });
       const hit = svgAdd(grp, "circle", { class: "launch", cx: s.x, cy: s.y, r: 22, fill: "transparent", tabindex: 0, role: "button", "aria-label": root.lang === "en" ? "Launch a rocket" : "Lanzar un cohete" });
@@ -194,11 +178,9 @@ function trajectory(force) {
 
     const [title, place] = (dict[s.key] || s.es).split(" · ");
     if (s.now) {
-      // En móvil va a la derecha, como las demás etiquetas; en ancho, encima del punto
       svgAdd(grp, "text", narrow ? { class: "nowlbl", x: 74, y: s.y + 4 } : { class: "nowlbl", x: s.x, y: s.y - 28, "text-anchor": "middle" }, title);
       return;
     }
-    // Año, qué y dónde: a la derecha en móvil, debajo del punto en ancho
     const lx = narrow ? 74 : s.x, anchor = narrow ? "start" : (i === 0 ? "start" : "middle");
     const ax = narrow ? lx : (i === 0 ? s.x - 8 : s.x);
     const y0 = narrow ? s.y - 8 : s.y + 28;
@@ -206,7 +188,6 @@ function trajectory(force) {
     svgAdd(grp, "text", { class: "pl", x: ax, y: y0 + 18, "text-anchor": anchor }, title);
     if (place) svgAdd(grp, "text", { class: "pp", x: ax, y: y0 + 34, "text-anchor": anchor }, place);
   });
-  // Con "reducir movimiento" la luna se queda quieta
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) svg.pauseAnimations();
 }
 trajectory();
@@ -214,23 +195,20 @@ let trajTimer;
 addEventListener("resize", () => { clearTimeout(trajTimer); trajTimer = setTimeout(trajectory, 150); });
 document.addEventListener("langchange", () => trajectory(true));
 
-/* ---------- Calendario vacío del proyecto ---------- */
 const cal = document.getElementById("calendar");
-// Semanas según el ancho: cuadros de ~12 px como mínimo; un año como máximo
 const weeks = Math.max(12, Math.min(52, Math.floor((cal.clientWidth + 3) / 15)));
-const todayIdx = (weeks - 1) * 7 + ((new Date().getDay() + 6) % 7); // lunes = 0
+const todayIdx = (weeks - 1) * 7 + ((new Date().getDay() + 6) % 7);
 const frag = document.createDocumentFragment();
 for (let i = 0; i < weeks * 7; i++) {
   const c = document.createElement("i");
   if (i === todayIdx) c.className = "today";
   else if (i > todayIdx) c.className = "future";
-  c.dataset.off = i - todayIdx; // días respecto a hoy
+  c.dataset.off = i - todayIdx;
   frag.appendChild(c);
 }
 cal.appendChild(frag);
 cal.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
 
-// Al pasar por un cuadro: su fecha y su estado
 const tip = document.createElement("span");
 tip.className = "cal-tip mono";
 cal.parentElement.appendChild(tip);
@@ -250,7 +228,6 @@ cal.addEventListener("mouseover", (e) => {
 });
 cal.addEventListener("mouseleave", () => tip.classList.remove("is-on"));
 
-/* ---------- Navegación ---------- */
 const nav = document.querySelector(".nav");
 const bar = document.querySelector(".progress");
 const onScroll = () => {
@@ -269,7 +246,6 @@ burger.addEventListener("click", () => {
 });
 const closeMenu = () => { menu.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); };
 menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
-// Cerrar con Escape o tocando fuera del menú
 addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { closeMenu(); burger.focus(); } });
 addEventListener("click", (e) => { if (menu.classList.contains("is-open") && !nav.contains(e.target)) closeMenu(); });
 
@@ -283,9 +259,6 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
 
-/* ---------- Paralaje del cielo ----------
-   Las estrellas se mueven un poco con el ratón y más lento que el scroll,
-   como si estuvieran lejos. Solo con ratón y sin "reducir movimiento". */
 (function parallax() {
   const sky = document.getElementById("sky");
   if (!sky || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -307,7 +280,6 @@ links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.obser
   addEventListener("scroll", () => { if (scrollY < 1000) kick(); }, { passive: true });
 })();
 
-/* ---------- Volver arriba ---------- */
 (function toTop() {
   const btn = document.getElementById("totop");
   if (!btn) return;
@@ -325,8 +297,6 @@ links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.obser
   });
 })();
 
-/* ---------- Easter egg: lluvia de meteoritos ----------
-   Escribe "space" (o "espacio") en cualquier parte de la página. */
 (function meteors() {
   const words = ["space", "espacio"];
   let typed = "";
@@ -353,7 +323,6 @@ links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.obser
     '\nHola, curioso. Escribe "space" en la página para ver algo.');
 })();
 
-/* ---------- Copiar el correo ---------- */
 ES["contact.copied"] = "Copiado ✓";
 document.querySelectorAll("[data-copy]").forEach((btn) => {
   const ok = btn.parentElement.querySelector(".copy__ok");
@@ -361,7 +330,6 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     let done = false;
     try { await navigator.clipboard.writeText(btn.dataset.copy); done = true; } catch {
-      // Plan B para navegadores sin permiso de portapapeles
       const ta = Object.assign(document.createElement("textarea"), { value: btn.dataset.copy });
       ta.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(ta); ta.select();
@@ -377,12 +345,10 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   });
 });
 
-/* ---------- Movimiento ---------- */
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!calmo && "IntersectionObserver" in window) {
   root.classList.add("motion");
 
-  // Bloques que aparecen al hacer scroll (con un pequeño escalonado por grupo)
   const groups = [".orbit", ".block__title", ".role", ".feature", ".other", ".tools > div", ".edu li",
     ".offline__lede", ".offline__list li", ".contact .wrap > *", ".query"];
   groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
@@ -400,7 +366,6 @@ if (!calmo && "IntersectionObserver" in window) {
   }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
   document.querySelectorAll(".reveal, .steps, .calendar__grid, [data-count]").forEach((el) => seen.observe(el));
 
-  // Ola diagonal en el calendario
   [...cal.children].forEach((c, i) => {
     const col = Math.floor(i / 7), row = i % 7;
     c.style.setProperty("--d", ((col + row) * 0.012).toFixed(3) + "s");
@@ -418,17 +383,13 @@ function countUp(el) {
   requestAnimationFrame(tick);
 }
 
-/* ---------- Arranque ---------- */
 setLang(root.lang, false);
 
-/* ---------- Easter egg: el cubo de Rubik de "Fuera del trabajo" ----------
-   El icono es un cubo 3D que gira. Al tocarlo se mezcla y se resuelve solo, con cronómetro. */
 (() => {
   const card = document.querySelector(".offline__list li:nth-child(5)");
   const old = card && card.querySelector(".ticon");
   if (!old) return;
-  const COLORS = ["#f4f2ea", "#f2c230", "#d8402f", "#f07a26", "#2f6fd8", "#2aa860"]; // blanco, amarillo, rojo, naranja, azul, verde
-  // Botón con el icono de línea de siempre; el cubo 3D de colores está escondido detrás
+  const COLORS = ["#f4f2ea", "#f2c230", "#d8402f", "#f07a26", "#2f6fd8", "#2aa860"];
   const cube = document.createElement("button");
   cube.type = "button";
   cube.className = "rubik";
@@ -477,14 +438,11 @@ setLang(root.lang, false);
       cube.classList.remove("is-mixing");
       time.textContent = (total / 1000).toFixed(2) + " s ✓";
       time.classList.add("is-done");
-      // tras un momento el cubo vuelve a ser el icono de línea
       setTimeout(() => { cube.classList.remove("is-open"); time.classList.remove("is-done"); time.textContent = ""; busy = false; }, 2600);
     }, total);
   });
 })();
 
-/* ---------- Visor de fotos ----------
-   Cualquier enlace dentro de .gallery abre su foto grande; flechas, Escape y deslizar con el dedo. */
 (() => {
   let box, img, cap, count, list = [], idx = 0;
   const t = (es, en) => (root.lang === "en" ? en : es);

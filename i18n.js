@@ -1,4 +1,3 @@
-// Textos en inglés. El español vive en el HTML (data-i18n) y se lee de ahí al cargar.
 window.I18N_EN = {
   "meta.title": "Fernando Novillo — Data Engineer",
   "meta.desc": "Fernando Novillo Aguirre, data engineer in Madrid. ETL/ELT pipelines, data warehouses, PySpark, AWS and Azure.",

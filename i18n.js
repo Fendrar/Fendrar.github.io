@@ -71,6 +71,8 @@ window.I18N_EN = {
   "proj.islet.d": "My take on a Mac menu bar app (a fork of Vorssaint): a dynamic island around the camera with player, volume and brightness, plus keyboard and mouse tweaks that replace Karabiner and LinearMouse.",
   "proj.islet.link": "See the code on GitHub",
   "proj.pp.st": "in daily use · private repo",
+  "proj.mus.st": "in development · private repo",
+  "proj.mus.d": "A personal library of song lyrics: it isolates the vocals from YouTube videos, transcribes them with Whisper and lets me search by meaning, like \"something about the sea and loneliness\", with hybrid search and an agent.",
   "proj.pp.d": "Tools to move my whole library into iCloud Photos: imports Google Drive folders without duplicates, turns RAW into JPEG with my edits, and runs it all from a local web app.",
   "proj.cal": "Each square will be a day of games. No data yet.",
   "proj.gym.t": "AI training app",

@@ -67,7 +67,6 @@
   }
   </script>
 
-  <!-- Tema e idioma antes de pintar, para evitar parpadeos -->
   <script>
     (function () {
       var d = document.documentElement;
@@ -75,7 +74,8 @@
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       d.dataset.theme = t;
       var q = new URLSearchParams(location.search).get("lang");
-      var l = q || localStorage.getItem("lang") || ((navigator.language || "es").slice(0, 2) === "es" ? "es" : "en");
+      var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      var l = q || localStorage.getItem("lang") || (nav.slice(0, 2) === "es" ? "es" : "en");
       d.lang = l === "en" ? "en" : "es";
     })();
   </script>
@@ -113,7 +113,6 @@
   </header>
 
   <main id="main">
-    <!-- INTRO -->
     <section class="intro wrap">
       <svg class="sky" id="sky" aria-hidden="true"></svg>
       <p class="kicker mono"><span data-i18n="intro.kicker">Ingeniero de datos</span> · Madrid <span class="coords" data-i18n="coords">40.42° N · 3.70° O</span></p>
@@ -158,7 +157,6 @@
       </div>
     </section>
 
-    <!-- TRABAJO -->
     <section id="trabajo" class="block">
       <div class="wrap">
         <h2 class="block__title" data-i18n="work.title">Experiencia</h2>
@@ -192,7 +190,6 @@
       </div>
     </section>
 
-    <!-- PROYECTOS -->
     <section id="proyectos" class="block">
       <div class="wrap">
         <h2 class="block__title" data-i18n="proj.title">Proyectos</h2>
@@ -270,7 +267,6 @@
       </div>
     </section>
 
-    <!-- HERRAMIENTAS -->
     <section id="herramientas" class="block">
       <div class="wrap">
         <h2 class="block__title" data-i18n="tools.title">Herramientas</h2>
@@ -307,7 +303,6 @@
       </div>
     </section>
 
-    <!-- FUERA DEL TRABAJO -->
     <section id="personal" class="block">
       <div class="wrap offline">
         <h2 class="block__title" data-i18n="off.title">Fuera del trabajo</h2>
@@ -332,7 +327,6 @@
       </div>
     </section>
 
-    <!-- CONTACTO -->
     <section id="contacto" class="contact">
       <div class="wrap">
         <p class="label mono contact__label" data-i18n="contact.label">Contacto</p>

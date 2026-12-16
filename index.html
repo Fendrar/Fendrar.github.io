@@ -129,7 +129,6 @@
         </div>
 
         <aside class="now" aria-labelledby="now-title">
-          <picture><source srcset="img/retrato.webp?v=2" type="image/webp"><img class="portrait" src="img/retrato.jpg?v=2" alt="Retrato de Fernando Novillo" data-i18n-alt="now.alt" width="240" height="240"></picture>
           <h2 id="now-title" class="label mono" data-i18n="now.title">Ahora mismo</h2>
           <ul>
             <li data-i18n="now.1">Cursando el Máster en Big Data, Data Science e IA en la <abbr title="Universidad Complutense de Madrid">UCM</abbr>.</li>
@@ -201,15 +200,15 @@
         <article class="feature">
           <header class="feature__head">
             <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.wip">en construcción</span></p>
-            <h3 class="feature__title">LinkedIn Games Analytics</h3>
-            <p class="feature__lede" data-i18n="proj.main.lede">Juego casi todos los días a Queens, Tango, Zip y los demás juegos de LinkedIn. La idea es guardar mis resultados, publicar mis estadísticas aquí y entrenar un modelo que prediga qué tan difícil va a ser el juego del día siguiente.</p>
+            <h3 class="feature__title">LinkStats</h3>
+            <p class="feature__lede" data-i18n="proj.main.lede">Juego casi todos los días a Queens, Tango, Zip y los demás juegos de LinkedIn. LinkStats lee mis tiempos y los de mis contactos de una grabación de pantalla, los guarda y, con suficiente historia, va a predecir cuánto tardaré en el juego del día siguiente.</p>
           </header>
 
           <ol class="steps">
-            <li><span class="mono">01</span><b data-i18n="proj.s1">Recolectar</b><span data-i18n="proj.s1d">los resultados de cada día</span></li>
-            <li><span class="mono">02</span><b data-i18n="proj.s2">Guardar</b><span data-i18n="proj.s2d">en una base de datos ordenada</span></li>
-            <li><span class="mono">03</span><b data-i18n="proj.s3">Analizar</b><span data-i18n="proj.s3d">tiempos, rachas y dificultad</span></li>
-            <li><span class="mono">04</span><b data-i18n="proj.s4">Predecir</b><span data-i18n="proj.s4d">la dificultad del día siguiente</span></li>
+            <li><span class="mono">01</span><b data-i18n="proj.s1">Grabar</b><span data-i18n="proj.s1d">la tabla de resultados de cada día</span></li>
+            <li><span class="mono">02</span><b data-i18n="proj.s2">Leer</b><span data-i18n="proj.s2d">los tiempos con OCR</span></li>
+            <li><span class="mono">03</span><b data-i18n="proj.s3">Guardar</b><span data-i18n="proj.s3d">tiempos, rachas y rivales</span></li>
+            <li><span class="mono">04</span><b data-i18n="proj.s4">Predecir</b><span data-i18n="proj.s4d">cuánto tardaré mañana</span></li>
           </ol>
 
           <figure class="calendar">
@@ -217,10 +216,37 @@
             <figcaption class="mono" data-i18n="proj.cal">Cada cuadro será un día de partidas. Todavía no hay datos.</figcaption>
           </figure>
 
-          <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Airflow</li><li style="--i:2">PostgreSQL</li><li style="--i:3">pandas</li><li style="--i:4">scikit-learn</li></ul>
+          <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">FastAPI</li><li style="--i:2">OpenCV</li><li style="--i:3">OCR</li><li style="--i:4">SQLModel</li><li style="--i:5">PostgreSQL</li><li style="--i:6">dbt</li><li style="--i:7">scikit-learn</li></ul>
         </article>
 
         <div class="others">
+          <article class="other">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.swipe.st">en construcción · iPhone</span></p>
+            <h3>FotoSwipe</h3>
+            <p data-i18n="proj.swipe.d">App para iPhone que clasifica las fotos nuevas deslizando, como tarjetas. Con la IA de Apple (Vision) sugiere a qué álbum va cada foto, todo dentro del teléfono y sin mandar nada a internet.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Swift</li><li style="--i:1">SwiftUI</li><li style="--i:2">Vision</li><li style="--i:3">PhotoKit</li><li style="--i:4">iOS 26</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://github.com/Fendrar/FotoSwipe" target="_blank" rel="noopener"><span data-i18n="proj.swipe.link">Ver el código en GitHub</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.mix.st">publicada · macOS</span></p>
+            <h3>FotoMix</h3>
+            <p data-i18n="proj.mix.d">Widget de escritorio para Mac que muestra fotos de toda tu biblioteca o de los álbumes que elijas, no de uno solo como el de Apple. Encuadra cada foto alrededor de caras y mascotas con Vision.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Swift</li><li style="--i:1">WidgetKit</li><li style="--i:2">SwiftUI</li><li style="--i:3">Vision</li><li style="--i:4">macOS 26</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://github.com/Fendrar/FotoMix" target="_blank" rel="noopener"><span data-i18n="proj.mix.link">Descargar o ver el código</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.islet.st">en uso · macOS</span></p>
+            <h3>Islet</h3>
+            <p data-i18n="proj.islet.d">Mi versión de una app de barra de menús para Mac (fork de Vorssaint): una isla dinámica alrededor de la cámara con reproductor, volumen y brillo, y ajustes de teclado y ratón que reemplazan a Karabiner y LinearMouse.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Swift</li><li style="--i:1">SwiftUI</li><li style="--i:2">AppKit</li><li style="--i:3">macOS 26</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://github.com/Fendrar/islet" target="_blank" rel="noopener"><span data-i18n="proj.islet.link">Ver el código en GitHub</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.pp.st">en uso · repo privado</span></p>
+            <h3>PhotoProcessing</h3>
+            <p data-i18n="proj.pp.d">Herramientas para pasar toda mi biblioteca a Fotos de iCloud: importa carpetas de Google Drive sin duplicar, convierte RAW a JPEG con mis ediciones y lo maneja todo desde una app web local.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Flask</li><li style="--i:2">osxphotos</li><li style="--i:3">exiftool</li></ul>
+          </article>
           <article class="other">
             <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.done">terminado · tesis · 2025</span></p>
             <h3 data-i18n="proj.gym.t">App de entrenamiento con IA</h3>

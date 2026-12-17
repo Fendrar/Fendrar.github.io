@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fernando Novillo — Ingeniero de Datos</title>
-  <meta name="description" content="Fernando Novillo Aguirre, ingeniero de datos en Madrid. Pipelines ETL/ELT, Data Warehouses, PySpark, AWS y Azure." />
-  <meta property="og:title" content="Fernando Novillo — Ingeniero de Datos" />
-  <meta property="og:description" content="Pipelines, Data Warehouses y, ahora, modelos que predicen cosas." />
+  <title>Fernando Novillo — Ingeniero de Datos y ML</title>
+  <meta name="description" content="Fernando Novillo Aguirre, ingeniero de datos y ML en Madrid. Llevo modelos de machine learning a producción: pipelines, APIs, Docker y cloud." />
+  <meta property="og:title" content="Fernando Novillo — Ingeniero de Datos y ML" />
+  <meta property="og:description" content="De los datos al modelo en producción." />
   <meta property="og:url" content="https://novillo.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="novillo.dev" />
@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://novillo.dev/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Fernando Novillo Aguirre, ingeniero de datos en Madrid" />
+  <meta property="og:image:alt" content="Fernando Novillo Aguirre, ingeniero de datos y ML en Madrid" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="author" content="Fernando Novillo Aguirre" />
   <link rel="canonical" href="https://novillo.dev/" />
@@ -27,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Fernando Novillo Aguirre",
-    "jobTitle": "Ingeniero de datos",
+    "jobTitle": "Data & ML Engineer",
     "url": "https://novillo.dev/",
     "image": "https://novillo.dev/og.png",
     "address": {
@@ -54,6 +54,10 @@
       "Apache Airflow",
       "Machine Learning",
       "MLOps",
+      "Model deployment",
+      "FastAPI",
+      "Docker",
+      "LLMs",
       "Databricks"
     ],
     "knowsLanguage": [
@@ -115,12 +119,12 @@
   <main id="main">
     <section class="intro wrap">
       <svg class="sky" id="sky" aria-hidden="true"></svg>
-      <p class="kicker mono"><span data-i18n="intro.kicker">Ingeniero de datos</span> · Madrid <span class="coords" data-i18n="coords">40.42° N · 3.70° O</span></p>
+      <p class="kicker mono"><span data-i18n="intro.kicker">Ingeniero de datos y ML</span> · Madrid <span class="coords" data-i18n="coords">40.42° N · 3.70° O</span></p>
       <h1 class="display"><span class="w">Fernando</span> <span class="w">Novillo</span> <em class="w">Aguirre</em></h1>
 
       <div class="intro__grid">
         <div class="intro__text">
-          <p class="lede" data-i18n="intro.lede">Hola, soy Fernando, ingeniero de datos. Casi todo mi trabajo ha sido construir pipelines, Data Warehouses y migraciones a la nube; ahora me estoy metiendo en machine learning y MLOps.</p>
+          <p class="lede" data-i18n="intro.lede">Hola, soy Fernando. Vengo de la ingeniería de datos: pipelines, Data Warehouses y migraciones a la nube. Ahora me centro en lo que viene después: llevar modelos de machine learning a producción y que sigan funcionando con datos reales.</p>
           <div class="actions">
             <a href="#proyectos" class="link-arrow" data-i18n="intro.cta1">Ver proyectos</a>
             <a href="mailto:fer.alejandro1103@gmail.com" class="link-plain">fer.alejandro1103@gmail.com</a>
@@ -131,8 +135,8 @@
           <h2 id="now-title" class="label mono" data-i18n="now.title">Ahora mismo</h2>
           <ul>
             <li data-i18n="now.1">Cursando el Máster en Big Data, Data Science e IA en la <abbr title="Universidad Complutense de Madrid">UCM</abbr>.</li>
-            <li data-i18n="now.2">Construyendo un pipeline con los juegos diarios de LinkedIn.</li>
-            <li data-i18n="now.3">Buscando trabajo en Data Engineering, Data Science o MLOps.</li>
+            <li data-i18n="now.2">Construyendo LinkStats de punta a punta: ingesta, base de datos, modelo y API.</li>
+            <li data-i18n="now.3">Buscando trabajo como ML Engineer, MLOps o Forward Deployed Engineer.</li>
           </ul>
         </aside>
       </div>
@@ -198,14 +202,14 @@
           <header class="feature__head">
             <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.wip">en construcción</span></p>
             <h3 class="feature__title">LinkStats</h3>
-            <p class="feature__lede" data-i18n="proj.main.lede">Juego casi todos los días a Queens, Tango, Zip y los demás juegos de LinkedIn. LinkStats lee mis tiempos y los de mis contactos de una grabación de pantalla, los guarda y, con suficiente historia, va a predecir cuánto tardaré en el juego del día siguiente.</p>
+            <p class="feature__lede" data-i18n="proj.main.lede">Un sistema de ML completo con un problema pequeño: los juegos diarios de LinkedIn (Queens, Tango, Zip…). Lee mis tiempos y los de mis contactos de una grabación de pantalla con OCR, los guarda en PostgreSQL y los limpia con dbt. Con suficiente historia, un modelo servido por una API predecirá cuánto tardaré al día siguiente.</p>
           </header>
 
           <ol class="steps">
-            <li><span class="mono">01</span><b data-i18n="proj.s1">Grabar</b><span data-i18n="proj.s1d">la tabla de resultados de cada día</span></li>
-            <li><span class="mono">02</span><b data-i18n="proj.s2">Leer</b><span data-i18n="proj.s2d">los tiempos con OCR</span></li>
-            <li><span class="mono">03</span><b data-i18n="proj.s3">Guardar</b><span data-i18n="proj.s3d">tiempos, rachas y rivales</span></li>
-            <li><span class="mono">04</span><b data-i18n="proj.s4">Predecir</b><span data-i18n="proj.s4d">cuánto tardaré mañana</span></li>
+            <li><span class="mono">01</span><b data-i18n="proj.s1">Ingerir</b><span data-i18n="proj.s1d">grabación, OCR y API de carga</span></li>
+            <li><span class="mono">02</span><b data-i18n="proj.s2">Transformar</b><span data-i18n="proj.s2d">tablas limpias con dbt</span></li>
+            <li><span class="mono">03</span><b data-i18n="proj.s3">Entrenar</b><span data-i18n="proj.s3d">un modelo con mi historial</span></li>
+            <li><span class="mono">04</span><b data-i18n="proj.s4">Servir</b><span data-i18n="proj.s4d">predicciones por API, con CI</span></li>
           </ol>
 
           <figure class="calendar">
@@ -213,10 +217,28 @@
             <figcaption class="mono" data-i18n="proj.cal">Cada cuadro será un día de partidas. Todavía no hay datos.</figcaption>
           </figure>
 
-          <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">FastAPI</li><li style="--i:2">OpenCV</li><li style="--i:3">OCR</li><li style="--i:4">SQLModel</li><li style="--i:5">PostgreSQL</li><li style="--i:6">dbt</li><li style="--i:7">scikit-learn</li></ul>
+          <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">FastAPI</li><li style="--i:2">OCR</li><li style="--i:3">PostgreSQL</li><li style="--i:4">dbt</li><li style="--i:5">scikit-learn</li><li style="--i:6">Docker</li><li style="--i:7">GitHub Actions</li></ul>
         </article>
 
         <div class="others">
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.done">terminado · tesis · 2025</span></p>
+            <h3 data-i18n="proj.gym.t">Recomendador de rutinas en producción</h3>
+            <p data-i18n="proj.gym.d">Mi tesis, junto a Nigell Jama: un modelo Random Forest que recomienda rutinas, servido con una API en FastAPI a una app móvil para el gimnasio ZonaFit. La probamos con 80 usuarios a la vez y sin errores.</p>
+            <dl class="mini mono">
+              <div><dt data-i18n="proj.gym.m1">precisión</dt><dd><b data-count="94" data-suffix=" %">94 %</b></dd></div>
+              <div><dt data-i18n="proj.gym.m2">usuarios a la vez</dt><dd><b data-count="80">80</b></dd></div>
+              <div><dt data-i18n="proj.gym.m3">errores</dt><dd><b>0 %</b></dd></div>
+            </dl>
+            <ul class="chips chips--sm"><li style="--i:0">React Native</li><li style="--i:1">FastAPI</li><li style="--i:2">PostgreSQL</li><li style="--i:3">scikit-learn</li><li style="--i:4">Random Forest</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://dspace.espoch.edu.ec/handle/123456789/25625" target="_blank" rel="noopener"><span data-i18n="proj.gym.link">Leer la tesis en el repositorio de la ESPOCH</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.mus.st">en desarrollo · repo privado</span></p>
+            <h3>Musimantic</h3>
+            <p data-i18n="proj.mus.d">Un buscador de letras por significado, como «algo sobre el mar y la soledad». Separa la voz de vídeos de YouTube con Demucs, la transcribe con Whisper, indexa cada verso con embeddings y responde con búsqueda híbrida, reranking y un agente con Claude. La regla: ningún cambio sin una métrica que lo justifique.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Whisper</li><li style="--i:2">Embeddings</li><li style="--i:3">LanceDB</li><li style="--i:4">RAG</li><li style="--i:5">Claude API</li><li style="--i:6" data-i18n="tools.agents">Agentes</li></ul>
+          </article>
           <article class="other">
             <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.swipe.st">en construcción · iPhone</span></p>
             <h3>FotoSwipe</h3>
@@ -244,24 +266,6 @@
             <p data-i18n="proj.pp.d">Herramientas para pasar toda mi biblioteca a Fotos de iCloud: importa carpetas de Google Drive sin duplicar, convierte RAW a JPEG con mis ediciones y lo maneja todo desde una app web local.</p>
             <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Flask</li><li style="--i:2">osxphotos</li><li style="--i:3">exiftool</li></ul>
           </article>
-          <article class="other">
-            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.mus.st">en desarrollo · repo privado</span></p>
-            <h3>Musimantic</h3>
-            <p data-i18n="proj.mus.d">Una biblioteca personal de letras de canciones: separa la voz de vídeos de YouTube, la transcribe con Whisper y permite buscar por significado, como «algo sobre el mar y la soledad», con búsqueda híbrida y un agente.</p>
-            <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Demucs</li><li style="--i:2">Whisper</li><li style="--i:3">SQLite</li><li style="--i:4">LanceDB</li><li style="--i:5">Embeddings</li><li style="--i:6">Claude</li></ul>
-          </article>
-          <article class="other">
-            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.done">terminado · tesis · 2025</span></p>
-            <h3 data-i18n="proj.gym.t">App de entrenamiento con IA</h3>
-            <p data-i18n="proj.gym.d">Mi tesis, junto a Nigell Jama: una app móvil para el gimnasio ZonaFit que planifica entrenamientos y recomienda rutinas con un modelo Random Forest.</p>
-            <dl class="mini mono">
-              <div><dt data-i18n="proj.gym.m1">precisión</dt><dd><b data-count="94" data-suffix=" %">94 %</b></dd></div>
-              <div><dt data-i18n="proj.gym.m2">usuarios a la vez</dt><dd><b data-count="80">80</b></dd></div>
-              <div><dt data-i18n="proj.gym.m3">errores</dt><dd><b>0 %</b></dd></div>
-            </dl>
-            <ul class="chips chips--sm"><li style="--i:0">React Native</li><li style="--i:1">FastAPI</li><li style="--i:2">PostgreSQL</li><li style="--i:3">scikit-learn</li><li style="--i:4">Random Forest</li></ul>
-            <p class="other__link mono"><a class="ln" href="https://dspace.espoch.edu.ec/handle/123456789/25625" target="_blank" rel="noopener"><span data-i18n="proj.gym.link">Leer la tesis en el repositorio de la ESPOCH</span></a></p>
-          </article>
         </div>
         <p class="more mono"><a href="https://github.com/Fendrar" target="_blank" rel="noopener" class="ln"><span data-i18n="proj.more">Más proyectos en GitHub</span></a></p>
       </div>
@@ -273,8 +277,12 @@
 
         <dl class="tools">
           <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.5v3.5M14.5 2.5v3.5M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/><path d="M10 10h4v4h-4z"/></svg><span data-i18n="tools.ml">ML y producción</span></dt>
+            <dd><ul class="chips"><li style="--i:0">scikit-learn</li><li style="--i:1">FastAPI</li><li style="--i:2">Docker</li><li style="--i:3">GitHub Actions</li><li style="--i:4">Whisper</li><li style="--i:5">Embeddings</li><li style="--i:6">RAG</li><li style="--i:7">Claude API</li></ul></dd>
+          </div>
+          <div>
             <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg><span data-i18n="tools.proc">Procesamiento</span></dt>
-            <dd><ul class="chips"><li style="--i:0">PySpark</li><li style="--i:1">Spark</li><li style="--i:2">Databricks</li><li style="--i:3">Python</li><li style="--i:4">pandas</li><li style="--i:5">NumPy</li><li style="--i:6">scikit-learn</li><li style="--i:7">SQL</li></ul></dd>
+            <dd><ul class="chips"><li style="--i:0">PySpark</li><li style="--i:1">Spark</li><li style="--i:2">Databricks</li><li style="--i:3">Python</li><li style="--i:4">pandas</li><li style="--i:5">NumPy</li><li style="--i:6">SQL</li></ul></dd>
           </div>
           <div>
             <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 9.3 4.6 4.6 0 0 0 7 18.5z"/></svg><span >Cloud</span></dt>
@@ -290,7 +298,7 @@
           </div>
           <div>
             <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 10 3 2-3 2M13 15h4"/></svg><span data-i18n="tools.other">Lo demás</span></dt>
-            <dd><ul class="chips"><li style="--i:0">Docker</li><li style="--i:1">Git</li><li style="--i:2" data-i18n="tools.c3">Español nativo</li><li style="--i:3" data-i18n="tools.c4">Inglés B1</li></ul></dd>
+            <dd><ul class="chips"><li style="--i:0">Git</li><li style="--i:1" data-i18n="tools.c3">Español nativo</li><li style="--i:2" data-i18n="tools.c4">Inglés B1</li></ul></dd>
           </div>
         </dl>
 
@@ -331,7 +339,7 @@
       <div class="wrap">
         <p class="label mono contact__label" data-i18n="contact.label">Contacto</p>
         <h2 class="contact__line display" data-i18n="contact.line">¿Hablamos? <em>Escríbeme.</em></h2>
-        <p class="contact__text" data-i18n="contact.text">Para una oferta, un proyecto o cualquier comentario sobre la web, escríbeme.</p>
+        <p class="contact__text" data-i18n="contact.text">Para un puesto de ML Engineer, MLOps o Forward Deployed Engineer, un proyecto o cualquier comentario sobre la web, escríbeme.</p>
         <div class="contact__bar">
         <ul class="contact__links">
           <li><a class="social" href="https://www.linkedin.com/in/fernando-novillo-aguirre-9b2023171/" target="_blank" rel="noopener">
@@ -371,7 +379,7 @@
   <div class="rocket" id="rocket" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none">
     <svg viewBox="0 0 26 44" width="26" height="44"><path class="flame" d="M9 34 Q13 46 17 34 Z" fill="#ffb347"/><path d="M13 1 C21 8 21 22 18 34 H8 C5 22 5 8 13 1 Z" fill="var(--text)"/><circle cx="13" cy="15" r="3.4" fill="var(--accent)"/><path d="M8 25 L2 34 L8 33 Z M18 25 L24 34 L18 33 Z" fill="var(--accent)"/></svg>
   </div>
-  <script src="i18n.js?v=951d0387"></script>
+  <script src="i18n.js?v=83ce8f83"></script>
   <script src="main.js?v=e355685e"></script>
 </body>
 </html>

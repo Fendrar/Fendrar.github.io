@@ -1,44 +1,21 @@
 const root = document.documentElement;
 
-const nodes = [...document.querySelectorAll("[data-i18n]")];
-const ES = {
-  "meta.title": document.title,
-  "meta.desc": document.querySelector('meta[name="description"]').content,
-};
-nodes.forEach((n) => { ES[n.dataset.i18n] = n.innerHTML; });
-const alts = [...document.querySelectorAll("[data-i18n-alt]")];
-alts.forEach((n) => { ES[n.dataset.i18nAlt] = n.alt; });
+const ES = {};
+const dictFor = () => (root.lang === "en" ? window.I18N_EN : ES);
 
-const langBtn = document.getElementById("lang-toggle");
-
-function setLang(lang, save) {
-  const dict = lang === "en" ? window.I18N_EN : ES;
-  nodes.forEach((n) => {
-    const v = dict[n.dataset.i18n];
-    if (v != null) n.innerHTML = v;
-  });
-  alts.forEach((n) => {
-    const v = dict[n.dataset.i18nAlt];
-    if (v != null) n.alt = v;
-  });
-  document.title = dict["meta.title"];
-  document.querySelector('meta[name="description"]').content = dict["meta.desc"];
-  root.lang = lang;
-  langBtn.textContent = lang === "en" ? "ES" : "EN";
-  langBtn.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Switch to English");
-  const tt = document.getElementById("totop");
-  if (tt) tt.setAttribute("aria-label", lang === "en" ? "Back to top" : "Volver arriba");
-  if (save) localStorage.setItem("lang", lang);
-  document.dispatchEvent(new Event("langchange"));
+const savedY = sessionStorage.getItem("langY");
+if (savedY) {
+  sessionStorage.removeItem("langY");
+  history.scrollRestoration = "manual";
+  const jump = () => scrollTo({ top: +savedY, behavior: "instant" });
+  jump();
+  addEventListener("load", jump);
 }
-langBtn.addEventListener("click", () => {
+document.getElementById("lang-toggle").addEventListener("click", () => {
   const next = root.lang === "en" ? "es" : "en";
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setLang(next, true);
-  root.classList.add("lang-swap");
-  setTimeout(() => {
-    setLang(next, true);
-    requestAnimationFrame(() => root.classList.remove("lang-swap"));
-  }, 180);
+  localStorage.setItem("lang", next);
+  sessionStorage.setItem("langY", String(Math.round(scrollY)));
+  location.href = (next === "en" ? "/en/" : "/") + location.hash;
 });
 
 const themeBtn = document.getElementById("theme-toggle");
@@ -147,7 +124,7 @@ function trajectory(force) {
   svg.setAttribute("height", H);
   seed = 11;
   starField(svg, W, H, Math.round((W * H) / 3600), false);
-  const dict = root.lang === "en" ? window.I18N_EN : ES;
+  const dict = dictFor();
 
   const pts = STOPS.map((s, i) => narrow
     ? { ...s, x: 26 + (i % 2) * 14, y: 24 + i * 74 }
@@ -193,7 +170,6 @@ function trajectory(force) {
 trajectory();
 let trajTimer;
 addEventListener("resize", () => { clearTimeout(trajTimer); trajTimer = setTimeout(trajectory, 150); });
-document.addEventListener("langchange", () => trajectory(true));
 
 const cal = document.getElementById("calendar");
 const weeks = Math.max(12, Math.min(52, Math.floor((cal.clientWidth + 3) / 15)));
@@ -216,7 +192,7 @@ ES["cal.none"] = "sin datos"; ES["cal.today"] = "hoy · aquí empieza"; ES["cal.
 cal.addEventListener("mouseover", (e) => {
   const c = e.target.closest("i");
   if (!c) return;
-  const dict = root.lang === "en" ? window.I18N_EN : ES;
+  const dict = dictFor();
   const d = new Date(); d.setDate(d.getDate() + +c.dataset.off);
   const date = d.toLocaleDateString(root.lang === "en" ? "en-GB" : "es-ES", { weekday: "short", day: "numeric", month: "short" });
   const state = c.classList.contains("today") ? dict["cal.today"] : c.classList.contains("future") ? dict["cal.future"] : dict["cal.none"];
@@ -337,7 +313,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
       ta.remove();
     }
     if (!done) return;
-    const dict = root.lang === "en" ? window.I18N_EN : ES;
+    const dict = dictFor();
     ok.textContent = dict["contact.copied"];
     ok.classList.add("is-on");
     clearTimeout(t);
@@ -383,7 +359,6 @@ function countUp(el) {
   requestAnimationFrame(tick);
 }
 
-setLang(root.lang, false);
 
 (() => {
   const card = document.querySelector(".offline__list li:nth-child(5)");
@@ -393,9 +368,7 @@ setLang(root.lang, false);
   const cube = document.createElement("button");
   cube.type = "button";
   cube.className = "rubik";
-  const label = () => (root.lang === "en" ? "Scramble the cube" : "Mezclar el cubo");
-  cube.setAttribute("aria-label", label());
-  document.addEventListener("langchange", () => cube.setAttribute("aria-label", label()));
+  cube.setAttribute("aria-label", root.lang === "en" ? "Scramble the cube" : "Mezclar el cubo");
   old.removeAttribute("aria-hidden");
   old.setAttribute("aria-hidden", "true");
   const body = document.createElement("span");

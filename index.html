@@ -19,6 +19,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="author" content="Fernando Novillo Aguirre" />
   <link rel="canonical" href="https://novillo.dev/" />
+  <link rel="alternate" hreflang="es" href="https://novillo.dev/" />
+  <link rel="alternate" hreflang="en" href="https://novillo.dev/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://novillo.dev/en/" />
   <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -78,16 +81,19 @@
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       d.dataset.theme = t;
       var q = new URLSearchParams(location.search).get("lang");
+      if (q === "es" || q === "en") localStorage.setItem("lang", q);
+      var s = localStorage.getItem("lang");
       var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
-      var l = q || localStorage.getItem("lang") || (nav.slice(0, 2) === "es" ? "es" : "en");
-      d.lang = l === "en" ? "en" : "es";
+      var bot = /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent);
+      var want = s || (bot ? d.lang : nav.slice(0, 2) === "es" ? "es" : "en");
+      if (want !== d.lang) location.replace((want === "en" ? "/en/" : "/") + location.hash);
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=af11c9ae" />
+  <link rel="stylesheet" href="styles.css?v=102e9238" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -379,7 +385,6 @@
   <div class="rocket" id="rocket" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none">
     <svg viewBox="0 0 26 44" width="26" height="44"><path class="flame" d="M9 34 Q13 46 17 34 Z" fill="#ffb347"/><path d="M13 1 C21 8 21 22 18 34 H8 C5 22 5 8 13 1 Z" fill="var(--text)"/><circle cx="13" cy="15" r="3.4" fill="var(--accent)"/><path d="M8 25 L2 34 L8 33 Z M18 25 L24 34 L18 33 Z" fill="var(--accent)"/></svg>
   </div>
-  <script src="i18n.js?v=83ce8f83"></script>
-  <script src="main.js?v=e355685e"></script>
+  <script src="main.js?v=209010a2"></script>
 </body>
 </html>

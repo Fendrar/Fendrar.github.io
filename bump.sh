@@ -9,3 +9,4 @@ for f in styles.css i18n.js main.js; do
   done
 done
 grep -n -E 'styles.css|i18n.js|main.js' index.html 404.html
+node build-en.mjs

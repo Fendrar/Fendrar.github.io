@@ -496,9 +496,6 @@ main { counter-reset: sec; }
 .cal-tip.is-on { opacity: 1; }
 @media print { .cal-tip { display: none; } }
 
-main, .nav__menu, footer { transition: opacity .18s ease, filter .18s ease; }
-.lang-swap main, .lang-swap .nav__menu, .lang-swap footer { opacity: 0; filter: blur(3px); }
-
 .now li { position: relative; padding-left: 30px; }
 .now li::before { content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; background: var(--accent);
   -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }

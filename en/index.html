@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fernando Novillo — Data &amp; ML Engineer</title>
+  <meta name="description" content="Fernando Novillo Aguirre, data &amp; ML engineer in Madrid. I take machine learning models to production: pipelines, APIs, Docker and cloud." />
+  <meta property="og:title" content="Fernando Novillo — Data &amp; ML Engineer" />
+  <meta property="og:description" content="From data to models in production." />
+  <meta property="og:url" content="https://novillo.dev/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="novillo.dev" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:image" content="https://novillo.dev/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fernando Novillo Aguirre, data &amp; ML engineer in Madrid" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Fernando Novillo Aguirre" />
+  <link rel="canonical" href="https://novillo.dev/en/" />
+  <link rel="alternate" hreflang="es" href="https://novillo.dev/" />
+  <link rel="alternate" hreflang="en" href="https://novillo.dev/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://novillo.dev/en/" />
+  <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fernando Novillo Aguirre",
+    "jobTitle": "Data & ML Engineer",
+    "url": "https://novillo.dev/",
+    "image": "https://novillo.dev/og.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Madrid",
+      "addressCountry": "ES"
+    },
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Escuela Superior Politécnica de Chimborazo"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidad Complutense de Madrid"
+      }
+    ],
+    "knowsAbout": [
+      "Data Engineering",
+      "ETL",
+      "Data Warehouse",
+      "PySpark",
+      "AWS Glue",
+      "Apache Airflow",
+      "Machine Learning",
+      "MLOps",
+      "Model deployment",
+      "FastAPI",
+      "Docker",
+      "LLMs",
+      "Databricks"
+    ],
+    "knowsLanguage": [
+      "es",
+      "en"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/fernando-novillo-aguirre-9b2023171/",
+      "https://github.com/Fendrar"
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "es" || q === "en") localStorage.setItem("lang", q);
+      var s = localStorage.getItem("lang");
+      var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      var bot = /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent);
+      var want = s || (bot ? d.lang : nav.slice(0, 2) === "es" ? "es" : "en");
+      if (want !== d.lang) location.replace((want === "en" ? "/en/" : "/") + location.hash);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=102e9238" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#" class="logo mono" aria-label="novillo.dev — home">novillo.dev</a>
+
+      <nav id="menu" class="nav__menu" aria-label="Main">
+        <a href="#trabajo" data-i18n="nav.work">Experience</a>
+        <a href="#proyectos" data-i18n="nav.projects">Projects</a>
+        <a href="#herramientas" data-i18n="nav.tools">Tools</a>
+        <a href="#contacto" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav__tools">
+        <button class="tool mono" id="lang-toggle" type="button" aria-label="Cambiar a español">ES</button>
+        <button class="tool" id="theme-toggle" type="button" aria-label="Change theme">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="tool nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap">
+      <svg class="sky" id="sky" aria-hidden="true"></svg>
+      <p class="kicker mono"><span data-i18n="intro.kicker">Data & ML engineer</span> · Madrid <span class="coords" data-i18n="coords">40.42° N · 3.70° W</span></p>
+      <h1 class="display"><span class="w">Fernando</span> <span class="w">Novillo</span> <em class="w">Aguirre</em></h1>
+
+      <div class="intro__grid">
+        <div class="intro__text">
+          <p class="lede" data-i18n="intro.lede">Hi, I'm Fernando. I come from data engineering: pipelines, data warehouses and cloud migrations. Now I focus on what comes next: getting machine learning models into production and keeping them working on real data.</p>
+          <div class="actions">
+            <a href="#proyectos" class="link-arrow" data-i18n="intro.cta1">See projects</a>
+            <a href="mailto:fer.alejandro1103@gmail.com" class="link-plain">fer.alejandro1103@gmail.com</a>
+          </div>
+        </div>
+
+        <aside class="now" aria-labelledby="now-title">
+          <h2 id="now-title" class="label mono" data-i18n="now.title">Right now</h2>
+          <ul>
+            <li data-i18n="now.1">Doing a Master's in Big Data, Data Science and AI at <abbr title="Complutense University of Madrid">UCM</abbr>.</li>
+            <li data-i18n="now.2">Building LinkStats end to end: ingestion, database, model and API.</li>
+            <li data-i18n="now.3">Looking for an ML Engineer, MLOps or Forward Deployed Engineer role.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <figure class="orbit" style="position:relative">
+        <div class="planet planet--small" style="left:-6px;top:34px" aria-hidden="true"><span class="moon"></span></div>
+        <figcaption class="label" data-i18n="traj.title">Trajectory</figcaption>
+        <svg id="trajectory" role="img" aria-label="2020 inicio de Ingeniería de Software en la ESPOCH, 2024 prácticas de datos en UPROCACH, 2025 Aliware en Quito, 2026 Madrid y UCM"></svg>
+      </figure>
+
+      <div class="query">
+        <p class="query__sql mono"><span>SELECT</span> <span data-i18n="fig.cols">metric, where, result</span> <span>FROM</span> <span data-i18n="fig.from">my_work</span>;</p>
+        <table class="figures mono">
+          <thead><tr><th data-i18n="fig.h1">metric</th><th data-i18n="fig.h2">where</th><th data-i18n="fig.h3">result</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="fig.1">processing time</td><td>Alteryx → Azure / Talend</td><td><b data-count="50" data-prefix="−" data-suffix="%">−50%</b></td></tr>
+            <tr><td data-i18n="fig.2">run time</td><td>SQL → AWS Glue</td><td><b data-count="40" data-prefix="−" data-suffix="%">−40%</b></td></tr>
+            <tr><td data-i18n="fig.3">automated reports</td><td>Airflow · Node-RED</td><td><b data-count="45">45</b><b data-i18n="fig.perday">/day</b></td></tr>
+          </tbody>
+        </table>
+        <p class="query__meta mono" data-i18n="fig.meta">3 rows · 0.02 s</p>
+      </div>
+    </section>
+
+    <section id="trabajo" class="block">
+      <div class="wrap">
+        <h2 class="block__title" data-i18n="work.title">Experience</h2>
+
+        <article class="role">
+          <p class="role__when mono">2025 — 2026</p>
+          <div class="role__main">
+            <h3>Aliware <span class="role__where" data-i18n="work.1.where">Data Engineer · Quito, Ecuador</span></h3>
+            <p class="role__ctx" data-i18n="work.1.ctx">Data consultancy with clients in retail, finance and automotive.</p>
+            <ul>
+              <li data-i18n="work.1.a">Migrated a cement company's SQL processes to <b>AWS Glue with PySpark</b>, using Step Functions, S3 and Redshift. Millions of sales rows, and we got them running 40&nbsp;% faster.</li>
+              <li data-i18n="work.1.b">Designed and built a <b>SingleStore data warehouse</b> for a stock exchange. I handled the dimensional model, ELT loads with Pentaho, real-time ingestion and the Power BI reports.</li>
+              <li data-i18n="work.1.c">Led the migration of Alteryx workflows to <b>Azure Data Factory, Microsoft Fabric</b> and Talend Cloud. Processing times dropped by more than 50&nbsp;%.</li>
+            </ul>
+            <ul class="chips chips--sm"><li style="--i:0">PySpark</li><li style="--i:1">AWS Glue</li><li style="--i:2">Redshift</li><li style="--i:3">SingleStore</li><li style="--i:4">Data Factory</li><li style="--i:5">Fabric</li><li style="--i:6">Talend</li><li style="--i:7">Power BI</li></ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role__when mono">2024 — 2025</p>
+          <div class="role__main">
+            <h3>ESPOCH <span class="role__where" data-i18n="work.2.where">Data Engineering Intern · Riobamba, Ecuador</span></h3>
+            <p class="role__ctx" data-i18n="work.2.ctx">Financial data for an association of savings and credit cooperatives.</p>
+            <ul>
+              <li data-i18n="work.2.a">Automated with <b>Node-RED and Apache Airflow</b> the loading of about 45 daily reports that were done by hand. That saved the equivalent of a month of work.</li>
+              <li data-i18n="work.2.b">Centralised the data in a <b>multi-tenant PostgreSQL data warehouse</b>, also using NocoDB, Docker and Looker Studio.</li>
+            </ul>
+            <ul class="chips chips--sm"><li style="--i:0">Airflow</li><li style="--i:1">Node-RED</li><li style="--i:2">PostgreSQL</li><li style="--i:3">Docker</li><li style="--i:4">Looker Studio</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="proyectos" class="block">
+      <div class="wrap">
+        <h2 class="block__title" data-i18n="proj.title">Projects</h2>
+
+        <article class="feature">
+          <header class="feature__head">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.wip">in progress</span></p>
+            <h3 class="feature__title">LinkStats</h3>
+            <p class="feature__lede" data-i18n="proj.main.lede">A complete ML system around a small problem: LinkedIn's daily games (Queens, Tango, Zip…). It reads my times and my connections' times from a screen recording with OCR, stores them in PostgreSQL and cleans them with dbt. Once there's enough history, a model served through an API will predict how long the next day will take me.</p>
+          </header>
+
+          <ol class="steps">
+            <li><span class="mono">01</span><b data-i18n="proj.s1">Ingest</b><span data-i18n="proj.s1d">recording, OCR and upload API</span></li>
+            <li><span class="mono">02</span><b data-i18n="proj.s2">Transform</b><span data-i18n="proj.s2d">clean tables with dbt</span></li>
+            <li><span class="mono">03</span><b data-i18n="proj.s3">Train</b><span data-i18n="proj.s3d">a model on my history</span></li>
+            <li><span class="mono">04</span><b data-i18n="proj.s4">Serve</b><span data-i18n="proj.s4d">predictions via API, with CI</span></li>
+          </ol>
+
+          <figure class="calendar">
+            <div class="calendar__grid" id="calendar" aria-hidden="true"></div>
+            <figcaption class="mono" data-i18n="proj.cal">Each square will be a day of games. No data yet.</figcaption>
+          </figure>
+
+          <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">FastAPI</li><li style="--i:2">OCR</li><li style="--i:3">PostgreSQL</li><li style="--i:4">dbt</li><li style="--i:5">scikit-learn</li><li style="--i:6">Docker</li><li style="--i:7">GitHub Actions</li></ul>
+        </article>
+
+        <div class="others">
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.done">finished · thesis · 2025</span></p>
+            <h3 data-i18n="proj.gym.t">Workout recommender in production</h3>
+            <p data-i18n="proj.gym.d">My thesis, with Nigell Jama: a Random Forest model that recommends workouts, served through a FastAPI API to a mobile app for the ZonaFit gym. We tested it with 80 concurrent users and no errors.</p>
+            <dl class="mini mono">
+              <div><dt data-i18n="proj.gym.m1">accuracy</dt><dd><b data-count="94" data-suffix=" %">94 %</b></dd></div>
+              <div><dt data-i18n="proj.gym.m2">concurrent users</dt><dd><b data-count="80">80</b></dd></div>
+              <div><dt data-i18n="proj.gym.m3">errors</dt><dd><b>0 %</b></dd></div>
+            </dl>
+            <ul class="chips chips--sm"><li style="--i:0">React Native</li><li style="--i:1">FastAPI</li><li style="--i:2">PostgreSQL</li><li style="--i:3">scikit-learn</li><li style="--i:4">Random Forest</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://dspace.espoch.edu.ec/handle/123456789/25625" target="_blank" rel="noopener"><span data-i18n="proj.gym.link">Read the thesis in the ESPOCH repository</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.mus.st">in development · private repo</span></p>
+            <h3>Musimantic</h3>
+            <p data-i18n="proj.mus.d">A search engine for song lyrics by meaning, like "something about the sea and loneliness". It isolates the vocals from YouTube videos with Demucs, transcribes them with Whisper, indexes every line with embeddings and answers with hybrid search, reranking and a Claude agent. The rule: no change without a metric to back it.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Whisper</li><li style="--i:2">Embeddings</li><li style="--i:3">LanceDB</li><li style="--i:4">RAG</li><li style="--i:5">Claude API</li><li style="--i:6" data-i18n="tools.agents">Agents</li></ul>
+          </article>
+          <article class="other">
+            <p class="status mono"><span class="status__dot"></span><span data-i18n="proj.swipe.st">in progress · iPhone</span></p>
+            <h3>FotoSwipe</h3>
+            <p data-i18n="proj.swipe.d">An iPhone app to sort new photos by swiping, card style. Apple's on-device AI (Vision) suggests which album each photo belongs in, all on the phone with nothing sent to the internet.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Swift</li><li style="--i:1">SwiftUI</li><li style="--i:2">Vision</li><li style="--i:3">PhotoKit</li><li style="--i:4">iOS 26</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://github.com/Fendrar/FotoSwipe" target="_blank" rel="noopener"><span data-i18n="proj.swipe.link">See the code on GitHub</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.mix.st">released · macOS</span></p>
+            <h3>FotoMix</h3>
+            <p data-i18n="proj.mix.d">A Mac desktop widget that shows photos from your whole library or the albums you choose, not just one like Apple's. It frames each photo around faces and pets with Vision.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Swift</li><li style="--i:1">WidgetKit</li><li style="--i:2">SwiftUI</li><li style="--i:3">Vision</li><li style="--i:4">macOS 26</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://github.com/Fendrar/FotoMix" target="_blank" rel="noopener"><span data-i18n="proj.mix.link">Download or see the code</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.islet.st">in daily use · macOS</span></p>
+            <h3>Islet</h3>
+            <p data-i18n="proj.islet.d">My take on a Mac menu bar app (a fork of Vorssaint): a dynamic island around the camera with player, volume and brightness, plus keyboard and mouse tweaks that replace Karabiner and LinearMouse.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Swift</li><li style="--i:1">SwiftUI</li><li style="--i:2">AppKit</li><li style="--i:3">macOS 26</li></ul>
+            <p class="other__link mono"><a class="ln" href="https://github.com/Fendrar/islet" target="_blank" rel="noopener"><span data-i18n="proj.islet.link">See the code on GitHub</span></a></p>
+          </article>
+          <article class="other">
+            <p class="status status--done mono"><span class="status__dot"></span><span data-i18n="proj.pp.st">in daily use · private repo</span></p>
+            <h3>PhotoProcessing</h3>
+            <p data-i18n="proj.pp.d">Tools to move my whole library into iCloud Photos: imports Google Drive folders without duplicates, turns RAW into JPEG with my edits, and runs it all from a local web app.</p>
+            <ul class="chips chips--sm"><li style="--i:0">Python</li><li style="--i:1">Flask</li><li style="--i:2">osxphotos</li><li style="--i:3">exiftool</li></ul>
+          </article>
+        </div>
+        <p class="more mono"><a href="https://github.com/Fendrar" target="_blank" rel="noopener" class="ln"><span data-i18n="proj.more">More projects on GitHub</span></a></p>
+      </div>
+    </section>
+
+    <section id="herramientas" class="block">
+      <div class="wrap">
+        <h2 class="block__title" data-i18n="tools.title">Tools</h2>
+
+        <dl class="tools">
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.5v3.5M14.5 2.5v3.5M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/><path d="M10 10h4v4h-4z"/></svg><span data-i18n="tools.ml">ML & production</span></dt>
+            <dd><ul class="chips"><li style="--i:0">scikit-learn</li><li style="--i:1">FastAPI</li><li style="--i:2">Docker</li><li style="--i:3">GitHub Actions</li><li style="--i:4">Whisper</li><li style="--i:5">Embeddings</li><li style="--i:6">RAG</li><li style="--i:7">Claude API</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg><span data-i18n="tools.proc">Processing</span></dt>
+            <dd><ul class="chips"><li style="--i:0">PySpark</li><li style="--i:1">Spark</li><li style="--i:2">Databricks</li><li style="--i:3">Python</li><li style="--i:4">pandas</li><li style="--i:5">NumPy</li><li style="--i:6">SQL</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 9.3 4.6 4.6 0 0 0 7 18.5z"/></svg><span >Cloud</span></dt>
+            <dd><ul class="chips"><li style="--i:0">AWS Glue</li><li style="--i:1">S3</li><li style="--i:2">Redshift</li><li style="--i:3">Step Functions</li><li style="--i:4">Azure Data Factory</li><li style="--i:5">Microsoft Fabric</li><li style="--i:6">BigQuery</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6c5 0 5 6 10 6M7 18c5 0 5-6 10-6"/></svg><span data-i18n="tools.orch">ETL & orchestration</span></dt>
+            <dd><ul class="chips"><li style="--i:0">Apache Airflow</li><li style="--i:1">Talend Cloud</li><li style="--i:2">Pentaho</li><li style="--i:3">Node-RED</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span data-i18n="tools.data">Data & BI</span></dt>
+            <dd><ul class="chips"><li style="--i:0">SingleStore</li><li style="--i:1">PostgreSQL</li><li style="--i:2">Power BI</li><li style="--i:3">Looker Studio</li><li style="--i:4" data-i18n="tools.c1">Dimensional modelling</li><li style="--i:5" data-i18n="tools.c2">Medallion architecture</li><li style="--i:6">Lakehouse</li></ul></dd>
+          </div>
+          <div>
+            <dt><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 10 3 2-3 2M13 15h4"/></svg><span data-i18n="tools.other">Everything else</span></dt>
+            <dd><ul class="chips"><li style="--i:0">Git</li><li style="--i:1" data-i18n="tools.c3">Native Spanish</li><li style="--i:2" data-i18n="tools.c4">English B1</li></ul></dd>
+          </div>
+        </dl>
+
+        <h3 class="sub" data-i18n="edu.title">Education</h3>
+        <ul class="edu">
+          <li class="is-now"><span class="mono"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/><path d="M21.5 9v5"/></svg>2026 —</span><b><span data-i18n="edu.1">Master's in Big Data, Data Science and AI</span> <em class="pill mono" data-i18n="edu.now">in progress</em></b><span>Universidad Complutense de Madrid</span></li>
+          <li><span class="mono"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/><path d="M21.5 9v5"/></svg>2020 — 2025</span><b data-i18n="edu.2">Software Engineering</b><span>Escuela Superior Politécnica de Chimborazo</span></li>
+          <li><span class="mono"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.5 6.7L12 18l4.5 2.5-1.5-6.7"/><path d="m10 9 1.5 1.5L14.5 7.5"/></svg><span data-i18n="edu.cert">Certification</span></span><b>Talend Core Certified Data Integration Developer</b><span>Qlik</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="personal" class="block">
+      <div class="wrap offline">
+        <h2 class="block__title" data-i18n="off.title">Outside work</h2>
+        <div class="offline__body">
+          <p class="offline__lede" data-i18n="off.lede">Away from data: scouting, the outdoors, table tennis, Rubik's cubes and a real passion for space.</p>
+          <ul class="offline__list">
+            <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.6 3-2.6 7.3 0 10.5 2.6-3.2 2.6-7.5 0-10.5z"/><path d="M10.8 14C7 14 3.5 12.2 3.5 9c0-1.9 2.1-2.6 3.2-1.1.8 1.2-.1 2.5-1.2 2"/><path d="M13.2 14c3.8 0 7.3-1.8 7.3-5 0-1.9-2.1-2.6-3.2-1.1-.8 1.2.1 2.5 1.2 2"/><path d="M8 14h8M9.6 14c0 2.8 1 5 2.4 6.5 1.4-1.5 2.4-3.7 2.4-6.5"/></svg><b data-i18n="off.1">Scouting</b><span data-i18n="off.1d">Don Bosco 1 Scout Group, Riobamba. Since I was 6.</span></li>
+            <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 19 6-9 4 5.5 2.5-3.5 6.5 7z"/><circle cx="17" cy="6" r="1.8"/></svg><b data-i18n="off.2">Outdoors</b><span data-i18n="off.2d">Hikes, camping and trips outside the city.</span></li>
+            <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.2 14.2 5.3 5.3"/><circle cx="19" cy="5" r="1.6"/></svg><b data-i18n="off.3">Table tennis</b><span data-i18n="off.3d">Started at university and won my degree's tournaments.</span></li>
+            <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M4.5 15.5c-2.3 2-2.6 3.4-2 4 1.2 1.2 7-2 12-7s8.2-10.8 7-12c-.6-.6-2-.3-4 2"/></svg><b data-i18n="off.4">Space</b><span data-i18n="off.4d">I love anything to do with space.</span></li>
+            <li><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><b data-i18n="off.5">Rubik's cubes</b><span data-i18n="off.5d">I solve them for fun.</span></li>
+          </ul>
+          <div class="gallery">
+            <figure class="shot is-wide"><a href="/img/scout-jamboree-1600.webp"><picture><source srcset="/img/scout-jamboree-800.webp" type="image/webp"><img src="/img/scout-jamboree-800.jpg" alt="Ecuadorian flags in front of the World Scout Jamboree stage" data-i18n-alt="gal.jam.alt" width="800" height="600" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.jam">World Scout Jamboree, United States · 2019</figcaption></figure>
+            <figure class="shot is-tall"><a href="/img/luna-eclipse-1600.webp"><picture><source srcset="/img/luna-eclipse-800.webp" type="image/webp"><img src="/img/luna-eclipse-800.jpg" alt="The reddish moon during an eclipse" data-i18n-alt="gal.luna.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.luna">Lunar eclipse, photographed by me · 2026</figcaption></figure>
+            <figure class="shot is-tall"><a href="/img/montana-punay-1600.webp"><picture><source srcset="/img/montana-punay-800.webp" type="image/webp"><img src="/img/montana-punay-800.jpg" alt="Templo Andino Puñay sign in the fog" data-i18n-alt="gal.punay.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.punay">Hiking up Puñay, Chimborazo · 2026</figcaption></figure>
+            <figure class="shot is-tall"><a href="/img/montana-tarde-1600.webp"><picture><source srcset="/img/montana-tarde-800.webp" type="image/webp"><img src="/img/montana-tarde-800.jpg" alt="Fernando on the mountain at sunset" data-i18n-alt="gal.tarde.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.tarde">At the top as the afternoon fades · 2026</figcaption></figure>
+            <figure class="shot is-tall"><a href="/img/scout-panoleta-1600.webp"><picture><source srcset="/img/scout-panoleta-800.webp" type="image/webp"><img src="/img/scout-panoleta-800.jpg" alt="Fernando wearing his scout scarf, sitting in a helicopter" data-i18n-alt="gal.panoleta.alt" width="800" height="1067" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.panoleta">Scarf on · 2025</figcaption></figure>
+            <figure class="shot is-wide is-low"><a href="/img/rubik-1600.webp"><picture><source srcset="/img/rubik-800.webp" type="image/webp"><img src="/img/rubik-800.jpg" alt="Rubik's cubes of various sizes on a dresser" data-i18n-alt="gal.rubik.alt" width="800" height="1065" loading="lazy" decoding="async"></picture></a><figcaption data-i18n="gal.rubik">Part of the cube collection · 2021</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="wrap">
+        <p class="label mono contact__label" data-i18n="contact.label">Contact</p>
+        <h2 class="contact__line display" data-i18n="contact.line">Let's talk. <em>Email me.</em></h2>
+        <p class="contact__text" data-i18n="contact.text">For an ML Engineer, MLOps or Forward Deployed Engineer role, a project or any comment about the site, email me.</p>
+        <div class="contact__bar">
+        <ul class="contact__links">
+          <li><a class="social" href="https://www.linkedin.com/in/fernando-novillo-aguirre-9b2023171/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.7 1-2.6 2.3-2.6s2.2.9 2.2 2.6v3"/></svg>
+            <span><b>LinkedIn</b><small class="mono">/in/fernando-novillo-aguirre-9b2023171</small></span>
+          </a></li>
+          <li><a class="social" href="https://github.com/Fendrar" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><path d="M6.5 7.5v9M17.5 10.5c0 4-4.5 3.5-9.4 6.6"/></svg>
+            <span><b>GitHub</b><small class="mono">@Fendrar</small></span>
+          </a></li>
+        </ul>
+        <div class="contact__row">
+          <a class="contact__mail" href="mailto:fer.alejandro1103@gmail.com">fer.alejandro1103@gmail.com</a>
+          <button class="copy mono" type="button" data-copy="fer.alejandro1103@gmail.com"><span data-i18n="contact.copy">Copy</span></button>
+          <span class="copy__ok mono" role="status" aria-live="polite"></span>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner mono">
+      <a href="#" class="footer__logo">novillo.dev</a>
+      <nav class="footer__links" aria-label="Enlaces">
+        <a class="ln" href="https://github.com/Fendrar" target="_blank" rel="noopener">GitHub</a>
+        <a class="ln" href="https://www.linkedin.com/in/fernando-novillo-aguirre-9b2023171/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="ln" href="mailto:fer.alejandro1103@gmail.com">Email</a>
+      </nav>
+      <span data-i18n="footer">Made in Madrid · updated Dec 2026</span>
+    </div>
+  </footer>
+
+  <button class="totop" id="totop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3c3.5 2.6 4.6 7.4 3.4 12H8.6C7.4 10.4 8.5 5.6 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M8.6 12.5 6 16.5l2.8-.5M15.4 12.5l2.6 4-2.8-.5M10.5 18.5 12 21l1.5-2.5"/></svg>
+  </button>
+  <div class="rocket" id="rocket" aria-hidden="true" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none">
+    <svg viewBox="0 0 26 44" width="26" height="44"><path class="flame" d="M9 34 Q13 46 17 34 Z" fill="#ffb347"/><path d="M13 1 C21 8 21 22 18 34 H8 C5 22 5 8 13 1 Z" fill="var(--text)"/><circle cx="13" cy="15" r="3.4" fill="var(--accent)"/><path d="M8 25 L2 34 L8 33 Z M18 25 L24 34 L18 33 Z" fill="var(--accent)"/></svg>
+  </div>
+  <script src="/i18n.js?v=83ce8f83"></script>
+  <script src="/main.js?v=209010a2"></script>
+</body>
+</html>

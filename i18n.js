@@ -67,7 +67,7 @@ window.I18N_EN = {
   "proj.mix.d": "A Mac desktop widget that shows photos from your whole library or the albums you choose, not just one like Apple's. It frames each photo around faces and pets with Vision.",
   "proj.mix.link": "Download or see the code",
   "proj.islet.st": "in daily use · macOS",
-  "proj.islet.d": "My take on a Mac menu bar app (a fork of Vorssaint): a glass dynamic island around the camera with player, volume, brightness and notifications, keyboard and mouse tweaks that replace Karabiner and LinearMouse, and new files from Finder's right-click menu.",
+  "proj.islet.d": "My menu bar app for the Mac (a fork of Vorssaint): it brings an iPhone-style Dynamic Island to the MacBook, around the camera, and keeps gaining new features.",
   "proj.islet.link": "See the code on GitHub",
   "proj.pp.st": "in daily use · private repo",
   "proj.mus.st": "in development · private repo",
